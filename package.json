@@ -1,0 +1,68 @@
+{
+  "name": "project",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build:dev": "tsc && vite build --mode development",
+    "build:prod": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --fix --ext .ts,.tsx",
+    "prettier": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^2.9.10",
+    "axios": "^1.1.3",
+    "date-fns": "^2.29.3",
+    "immer": "^9.0.16",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-gtm-module": "^2.0.11",
+    "react-hook-form": "^7.39.4",
+    "react-router-dom": "6.4.2",
+    "react-toastify": "^9.1.1",
+    "styled-components": "5.3.6",
+    "swiper": "^11.1.4",
+    "use-immer": "^0.8.1",
+    "vite-plugin-svgr": "^4.1.0",
+    "zod": "^3.19.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "17.1.2",
+    "@commitlint/config-conventional": "17.1.0",
+    "@types/react": "18.0.17",
+    "@types/react-dom": "18.0.6",
+    "@types/styled-components": "5.1.26",
+    "@typescript-eslint/eslint-plugin": "5.39.0",
+    "@typescript-eslint/parser": "5.39.0",
+    "@vitejs/plugin-react": "2.1.0",
+    "commitizen": "4.2.5",
+    "cz-conventional-changelog": "3.3.0",
+    "eslint": "8.24.0",
+    "eslint-config-airbnb": "19.0.4",
+    "eslint-config-prettier": "8.5.0",
+    "eslint-import-resolver-typescript": "3.5.1",
+    "eslint-plugin-import": "2.26.0",
+    "eslint-plugin-jsx-a11y": "6.6.1",
+    "eslint-plugin-prettier": "4.2.1",
+    "eslint-plugin-react": "7.31.8",
+    "eslint-plugin-react-hooks": "4.6.0",
+    "husky": "8.0.1",
+    "lint-staged": "13.0.3",
+    "prettier": "2.7.1",
+    "typescript": "4.6.4",
+    "vite": "3.1.0"
+  },
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": [
+      "yarn prettier",
+      "yarn lint"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}
