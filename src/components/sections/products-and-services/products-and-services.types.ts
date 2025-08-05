@@ -2,13 +2,13 @@
 import { ReactNode } from 'react';
 
 export type ProductsAndServicesData = {
-  id: string;
-  title: string;
+    id: string;
+    title: string;
 };
 
 export type ProductsAndServicesElements = {
-  categoryCompositions: ReactNode;
+    categoryCompositions: ReactNode;
 };
 
 export type ProductsAndServicesProps = ProductsAndServicesData &
-  ProductsAndServicesElements;
+    ProductsAndServicesElements;

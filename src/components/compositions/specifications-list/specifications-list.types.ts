@@ -1,7 +1,7 @@
 export type SpecificationsListData = {
-  subtitle: string;
-  content: string;
-  hasVariant?: boolean;
+    subtitle: string;
+    content: string;
+    hasVariant?: boolean;
 };
 
 export type SpecificationsListProps = SpecificationsListData;

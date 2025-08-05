@@ -6,36 +6,36 @@ import { CategoryProductsProps } from './category-products.types';
 
 // Styles
 import {
-  BackButtonMenu,
-  BreadcrumbCompositionWrapper,
-  Container,
-  ContentWrapper,
-  Description,
-  ProductsWrapper,
-  Title,
+    BackButtonMenu,
+    BreadcrumbCompositionWrapper,
+    Container,
+    ContentWrapper,
+    Description,
+    ProductsWrapper,
+    Title,
 } from './category-products.styles';
 
 export const CategoryProducts: FunctionComponent<CategoryProductsProps> = ({
-  breadcrumbComposition,
-  title,
-  description,
-  productsComposition,
+    breadcrumbComposition,
+    title,
+    description,
+    productsComposition,
 }) => {
-  return (
-    <Container>
-      <ContentWrapper>
-        <BreadcrumbCompositionWrapper>
-          {breadcrumbComposition}
-        </BreadcrumbCompositionWrapper>
+    return (
+        <Container>
+            <ContentWrapper>
+                <BreadcrumbCompositionWrapper>
+                    {breadcrumbComposition}
+                </BreadcrumbCompositionWrapper>
 
-        <BackButtonMenu href="/">voltar</BackButtonMenu>
+                <BackButtonMenu href="/">voltar</BackButtonMenu>
 
-        <Title>{title}</Title>
+                <Title>{title}</Title>
 
-        <Description>{description}</Description>
+                <Description>{description}</Description>
 
-        <ProductsWrapper>{productsComposition}</ProductsWrapper>
-      </ContentWrapper>
-    </Container>
-  );
+                <ProductsWrapper>{productsComposition}</ProductsWrapper>
+            </ContentWrapper>
+        </Container>
+    );
 };

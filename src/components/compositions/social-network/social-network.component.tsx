@@ -8,12 +8,12 @@ import { SocialNetworkProps } from './social-network.types';
 import { Icon } from './social-network.styles';
 
 export const SocialNetwork: FunctionComponent<SocialNetworkProps> = ({
-  icon,
-  url,
+    icon,
+    url,
 }) => {
-  return (
-    <a href={url} target="_blank" rel="noreferrer">
-      <Icon src={icon} />
-    </a>
-  );
+    return (
+        <a href={url} target="_blank" rel="noreferrer">
+            <Icon src={icon} />
+        </a>
+    );
 };

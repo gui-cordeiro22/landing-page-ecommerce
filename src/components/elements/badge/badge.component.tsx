@@ -8,7 +8,9 @@ import { BadgeProps } from './badge.types';
 import { Container, BadgeContent } from './badge.styles';
 
 export const Badge: FunctionComponent<BadgeProps> = ({ content }) => {
-  return (
-    <Container>{!!content && <BadgeContent>{content}</BadgeContent>}</Container>
-  );
+    return (
+        <Container>
+            {!!content && <BadgeContent>{content}</BadgeContent>}
+        </Container>
+    );
 };

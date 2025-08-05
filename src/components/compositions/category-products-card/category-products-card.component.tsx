@@ -6,29 +6,29 @@ import { CategoryProductsCardProps } from './category-products-card.types';
 
 // Styles
 import {
-  Card,
-  ContentCardWrapper,
-  Title,
-  Description,
-  ButtonsWrapper,
+    Card,
+    ContentCardWrapper,
+    Title,
+    Description,
+    ButtonsWrapper,
 } from './category-products-card.styles';
 
 export const CategoryProductsCard: FunctionComponent<
-  CategoryProductsCardProps
+    CategoryProductsCardProps
 > = ({ image, title, description, actionButton, powerDetail }) => {
-  return (
-    <Card>
-      <img src={image} />
+    return (
+        <Card>
+            <img src={image} />
 
-      <ContentCardWrapper>
-        <Title>{title}</Title>
+            <ContentCardWrapper>
+                <Title>{title}</Title>
 
-        <Description>{description}</Description>
+                <Description>{description}</Description>
 
-        {powerDetail}
+                {powerDetail}
 
-        <ButtonsWrapper>{actionButton}</ButtonsWrapper>
-      </ContentCardWrapper>
-    </Card>
-  );
+                <ButtonsWrapper>{actionButton}</ButtonsWrapper>
+            </ContentCardWrapper>
+        </Card>
+    );
 };

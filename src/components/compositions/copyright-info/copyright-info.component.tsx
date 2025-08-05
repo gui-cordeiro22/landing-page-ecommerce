@@ -6,23 +6,23 @@ import { CopyrightInfoProps } from './copyright-info.types';
 
 // Styles
 import {
-  Container,
-  Message,
-  CompanyNameWrapper,
-  ContentWrapper,
+    Container,
+    Message,
+    CompanyNameWrapper,
+    ContentWrapper,
 } from './copyright-info.styles';
 
 export const CopyrightInfo: FunctionComponent<CopyrightInfoProps> = ({
-  copyrightMessage,
-  companyName,
+    copyrightMessage,
+    companyName,
 }) => {
-  return (
-    <Container>
-      <ContentWrapper>
-        <Message>{copyrightMessage}</Message>
+    return (
+        <Container>
+            <ContentWrapper>
+                <Message>{copyrightMessage}</Message>
 
-        <CompanyNameWrapper>{companyName}</CompanyNameWrapper>
-      </ContentWrapper>
-    </Container>
-  );
+                <CompanyNameWrapper>{companyName}</CompanyNameWrapper>
+            </ContentWrapper>
+        </Container>
+    );
 };

@@ -1,6 +1,6 @@
 export type SocialNetworkData = {
-  url: string;
-  icon: string;
+    url: string;
+    icon: string;
 };
 
 export type SocialNetworkProps = SocialNetworkData;

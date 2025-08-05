@@ -2,12 +2,12 @@
 import { ReactNode } from 'react';
 
 export type DescriptionProductListData = {
-  title: string;
+    title: string;
 };
 
 export type DescriptionProductListElement = {
-  listComposition: ReactNode;
+    listComposition: ReactNode;
 };
 
 export type DescriptionProductListProps = DescriptionProductListData &
-  DescriptionProductListElement;
+    DescriptionProductListElement;

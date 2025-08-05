@@ -6,22 +6,22 @@ import { OtherCategoriesCardsProps } from './other-categories-card.types';
 
 // Styles
 import {
-  Card,
-  ContentWrapper,
-  Icon,
-  ProductName,
+    Card,
+    ContentWrapper,
+    Icon,
+    ProductName,
 } from './other-categories-card.styles';
 
 export const OtherCategoriesCards: FunctionComponent<
-  OtherCategoriesCardsProps
+    OtherCategoriesCardsProps
 > = ({ image, productName, slug, icon }) => {
-  return (
-    <Card backgroundImage={image} href={slug}>
-      <ContentWrapper>
-        <ProductName>{productName}</ProductName>
+    return (
+        <Card backgroundImage={image} href={slug}>
+            <ContentWrapper>
+                <ProductName>{productName}</ProductName>
 
-        <Icon src={icon} />
-      </ContentWrapper>
-    </Card>
-  );
+                <Icon src={icon} />
+            </ContentWrapper>
+        </Card>
+    );
 };

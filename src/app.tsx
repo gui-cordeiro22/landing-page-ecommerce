@@ -13,15 +13,15 @@ import 'react-toastify/dist/ReactToastify.css';
 import { MeStoreContextProvider } from './stores/me';
 
 export const App: FunctionComponent = () => {
-  return (
-    <Fragment>
-      <GlobalStyle />
+    return (
+        <Fragment>
+            <GlobalStyle />
 
-      <ToastContainer theme="light" position="bottom-right" />
+            <ToastContainer theme="light" position="bottom-right" />
 
-      <MeStoreContextProvider>
-        <ApplicationRoutes />
-      </MeStoreContextProvider>
-    </Fragment>
-  );
+            <MeStoreContextProvider>
+                <ApplicationRoutes />
+            </MeStoreContextProvider>
+        </Fragment>
+    );
 };

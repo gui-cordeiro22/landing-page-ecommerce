@@ -1,5 +1,5 @@
 export type GeometricDividerData = {
-  backgroundImage: string;
+    backgroundImage: string;
 };
 
 export type GeometricDividerProps = GeometricDividerData;

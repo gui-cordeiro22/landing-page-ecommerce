@@ -1,7 +1,7 @@
 export type ContactInfoData = {
-  title: string;
-  number: string;
-  url?: string;
+    title: string;
+    number: string;
+    url?: string;
 };
 
 export type ContactInfoProps = ContactInfoData;

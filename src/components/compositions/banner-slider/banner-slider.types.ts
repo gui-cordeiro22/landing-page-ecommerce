@@ -2,7 +2,7 @@
 import { ReactNode } from 'react';
 
 export type BannerSliderElements = {
-  slides: ReactNode[];
+    slides: ReactNode[];
 };
 
 export type BannerSliderProps = BannerSliderElements;
