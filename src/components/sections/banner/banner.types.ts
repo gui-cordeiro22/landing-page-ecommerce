@@ -2,16 +2,15 @@
 import { ReactNode } from 'react';
 
 export type BannerData = {
-  logo: string;
-  backgoundImage: string;
-  url: string;
-  title: string;
+    logo: string;
+    backgoundImage: string;
+    url: string;
+    title: string;
 };
 
 export type BannerElements = {
-  socialNetworkCompositions: ReactNode;
-  productsAndServicesButtonElement: ReactNode;
-  paginationDotElement?: ReactNode;
+    socialNetworkCompositions: ReactNode;
+    productsAndServicesButtonElement: ReactNode;
 };
 
 export type BannerProps = BannerData & BannerElements;

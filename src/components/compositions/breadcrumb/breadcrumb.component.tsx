@@ -1,48 +1,74 @@
 // Dependencies
-import { FunctionComponent } from 'react';
+import { FunctionComponent, useMemo } from 'react';
 
 // Types
-import { BreadcrumbProps } from './breadcrumb.types';
+import { BreadcrumbProps, BreadcrumbItem } from './breadcrumb.types';
 
 // Styles
 import {
-  Content,
-  Container,
-  ContentWrapper,
-  HomeIcon,
-  Name,
+    Container,
+    ContentWrapper,
+    HomeIcon,
+    BreadcrumbList,
+    BreadcrumbListItem,
+    BreadcrumbLink,
+    BreadcrumbText,
+    ArrowSeparator,
 } from './breadcrumb.styles';
 
 export const Breadcrumb: FunctionComponent<BreadcrumbProps> = ({
-  icon,
-  arrow,
-  category,
-  categorySlug,
-  product,
+    icon,
+    arrow,
+    category,
+    categorySlug,
+    product,
 }) => {
-  return (
-    <Container>
-      <ContentWrapper>
-        <HomeIcon href="/">
-          <img src={icon} />
-        </HomeIcon>
+    const breadcrumbItems = useMemo<BreadcrumbItem[]>(() => {
+        const items: BreadcrumbItem[] = [];
 
-        <img src={arrow} alt="" />
+        if (category) {
+            items.push({
+                label: category,
+                href: product && categorySlug ? `/${categorySlug}` : undefined,
+                isActive: !product,
+            });
+        }
 
-        <Content hasProduct={!!category && !!product}>
-          {!!category && !!product && (
-            <a href={`/${categorySlug}`}>{category}</a>
-          )}
+        if (product) {
+            items.push({
+                label: product,
+                isActive: true,
+            });
+        }
 
-          {!!category && !product && <Name>{category}</Name>}
-        </Content>
+        return items;
+    }, [category, categorySlug, product]);
 
-        {!!product && <img src={arrow} alt="" />}
+    return (
+        <Container>
+            <ContentWrapper>
+                <BreadcrumbList>
+                    <BreadcrumbListItem>
+                        <HomeIcon href="/">
+                            <img src={icon} alt="Home" />
+                        </HomeIcon>
+                    </BreadcrumbListItem>
 
-        <Content hasProduct={!!category && !!product}>
-          <Name>{product}</Name>
-        </Content>
-      </ContentWrapper>
-    </Container>
-  );
+                    {breadcrumbItems.map((item, index) => (
+                        <BreadcrumbListItem key={`${item.label}-${index}`}>
+                            <ArrowSeparator src={arrow} alt="" />
+
+                            {item.href ? (
+                                <BreadcrumbLink href={item.href}>
+                                    {item.label}
+                                </BreadcrumbLink>
+                            ) : (
+                                <BreadcrumbText>{item.label}</BreadcrumbText>
+                            )}
+                        </BreadcrumbListItem>
+                    ))}
+                </BreadcrumbList>
+            </ContentWrapper>
+        </Container>
+    );
 };

@@ -1,58 +1,54 @@
 // Dependencies
 import { FunctionComponent } from 'react';
+import { Link } from 'react-router-dom';
 
 // Types
 import { BannerProps } from './banner.types';
 
 // Styles
 import {
-  Container,
-  ContentWrapper,
-  Header,
-  SocialNetworksWrapper,
-  TitleSectionWrapper,
-  Title,
-  ButtonsWrapper,
-  Button,
-  // DotsWrapper,
+    Container,
+    ContentWrapper,
+    Header,
+    SocialNetworksWrapper,
+    TitleSectionWrapper,
+    Title,
+    Button,
+    SectionContentWrapper,
+    BrandLogo,
 } from './banner.styles';
 
 export const Banner: FunctionComponent<BannerProps> = ({
-  logo,
-  backgoundImage,
-  title,
-  socialNetworkCompositions,
-  productsAndServicesButtonElement,
-  // paginationDotElement,
-  url,
+    logo,
+    backgoundImage,
+    title,
+    socialNetworkCompositions,
+    productsAndServicesButtonElement,
+    url,
 }) => {
-  return (
-    <Container backgroundImage={backgoundImage}>
-      <ContentWrapper>
-        <Header>
-          <a href="/" target="_self" rel="noreferrer">
-            <img src={logo} />
-          </a>
+    return (
+        <Container backgroundImage={backgoundImage}>
+            <ContentWrapper>
+                <Header>
+                    <Link to="/" target="_self" rel="noreferrer">
+                        <BrandLogo src={logo} />
+                    </Link>
 
-          <SocialNetworksWrapper>
-            {socialNetworkCompositions}
-          </SocialNetworksWrapper>
-        </Header>
+                    <SocialNetworksWrapper>
+                        {socialNetworkCompositions}
+                    </SocialNetworksWrapper>
+                </Header>
 
-        <div>
-          <TitleSectionWrapper>
-            <Title>{title}</Title>
-          </TitleSectionWrapper>
+                <SectionContentWrapper>
+                    <TitleSectionWrapper>
+                        <Title>{title}</Title>
+                    </TitleSectionWrapper>
 
-          <ButtonsWrapper>
-            <a href={url}>
-              <Button>{productsAndServicesButtonElement}</Button>
-            </a>
-
-            {/* <DotsWrapper>{paginationDotElement}</DotsWrapper> */}
-          </ButtonsWrapper>
-        </div>
-      </ContentWrapper>
-    </Container>
-  );
+                    <Button href={url}>
+                        {productsAndServicesButtonElement}
+                    </Button>
+                </SectionContentWrapper>
+            </ContentWrapper>
+        </Container>
+    );
 };
