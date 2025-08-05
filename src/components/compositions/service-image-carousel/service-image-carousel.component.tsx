@@ -13,7 +13,6 @@ import {
   Title,
   Content,
   SubjectWrapper,
-  // DotWrapper,
 } from './service-image-carousel.styles';
 
 // Types
@@ -21,7 +20,7 @@ import { ServiceImageCarouselProps } from './service-image-carousel.types';
 
 export const ServiceImageCarousel: FunctionComponent<
   ServiceImageCarouselProps
-> = ({ images, title, content, paginationDotElement }) => {
+> = ({ images, title, content }) => {
   const windowWidth = window.innerWidth;
 
   return (
@@ -66,8 +65,6 @@ export const ServiceImageCarousel: FunctionComponent<
           ))}
         </Swiper>
       </ContentWrapper>
-
-      {/* <DotWrapper>{paginationDotElement}</DotWrapper> */}
 
       <SubjectWrapper>
         <Title>{title}</Title>

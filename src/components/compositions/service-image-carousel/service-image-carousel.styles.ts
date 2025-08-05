@@ -1,6 +1,6 @@
 // Dependencies
-import styled from 'styled-components';
 import { SwiperSlide } from 'swiper/react';
+import styled from 'styled-components';
 
 export const Container = styled.div`
   display: flex;
@@ -63,17 +63,6 @@ export const Image = styled.img`
   object-fit: cover;
   width: 100%;
   height: 100%;
-`;
-
-export const DotWrapper = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-  padding-top: 16px;
-
-  @media (min-width: 1024px) {
-    padding-top: 24px;
-  }
 `;
 
 export const SubjectWrapper = styled.div`

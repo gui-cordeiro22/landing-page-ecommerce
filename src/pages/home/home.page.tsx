@@ -3,7 +3,6 @@ import { Fragment, FunctionComponent } from 'react';
 
 // Components
 import { Home } from '../../components/pages/home';
-// import { PaginationDot } from '../../components/compositions/pagination-dot';
 import { BannerSlider } from '../../components/compositions/banner-slider';
 import { Banner } from '../../components/sections/banner';
 import { ProductsAndServices } from '../../components/sections/products-and-services';
