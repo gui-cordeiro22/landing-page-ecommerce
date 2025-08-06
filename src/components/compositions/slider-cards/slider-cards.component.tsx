@@ -46,8 +46,8 @@ export const SliderCards: FunctionComponent<SliderCardsProps> = ({
                 },
             }}
         >
-            {cards.map(card => (
-                <CardWrapper>{card}</CardWrapper>
+            {cards?.map((card, index) => (
+                <CardWrapper key={`card-${index}`}>{card}</CardWrapper>
             ))}
         </Swiper>
     );

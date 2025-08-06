@@ -63,9 +63,9 @@ export const ProductShowcase: FunctionComponent<ProductShowcaseProps> = ({
                                 {actionButton}
                             </ActionButtonWrapper>
 
-                            <MobileButtonWrapper>
+                            {/* <MobileButtonWrapper>
                                 {mobileActionButton}
-                            </MobileButtonWrapper>
+                            </MobileButtonWrapper> */}
                         </DetailsWrapper>
                     </ProductInfo>
                 </ProductWrapper>

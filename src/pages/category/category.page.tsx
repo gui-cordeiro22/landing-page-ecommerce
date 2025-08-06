@@ -1,5 +1,5 @@
 // Dependencies
-import { Fragment, FunctionComponent } from 'react';
+import { Fragment, FunctionComponent, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 // Components
@@ -19,11 +19,15 @@ import { Footer } from '../../components/sections/footer';
 import { ContactInfo } from '../../components/compositions/contact-info';
 import { WhatsappButton } from '../../components/compositions/whatsapp-button';
 import { CopyrightInfo } from '../../components/compositions/copyright-info';
+import { Loader } from '../../components/elements/loader';
 
-// Data
-import { data } from './category.data';
+// Utils
+import { projectSlogan } from '../../utils/constants';
+
+// Stores
 import { categories } from '../../stores/categories';
 import { products } from '../../stores/products';
+import { useCategoryPageStores } from './category.stores';
 
 export const CategoryPage: FunctionComponent = () => {
     const { categorySlug } = useParams();
@@ -32,29 +36,49 @@ export const CategoryPage: FunctionComponent = () => {
         categories.find(category => category.slug === categorySlug) ??
         categories[0];
 
+    const { state, actions } = useCategoryPageStores();
+
+    const { data, isLoading } = state;
+
+    const { fetchData } = actions;
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
+
+    if (!!isLoading || !data) {
+        return (
+            <Loader
+                label={`Buscando informações de: ${categoryDetails.title}`}
+                projectName={projectSlogan}
+            />
+        );
+    }
     return (
         <Category
             header={
                 <Header
-                    logo={data.header.logo}
-                    socialNetworks={data.header.socialNetworks.map(
+                    logo={data.headerSectionData.logoSource}
+                    socialNetworks={data.headerSectionData.socialNetworks.map(
                         socialNetwork => (
                             <SocialNetwork
-                                key={socialNetwork.url}
-                                icon={socialNetwork.icon}
-                                url={socialNetwork.url}
+                                key={socialNetwork.navigationSource}
+                                icon={socialNetwork.iconSource}
+                                url={socialNetwork.navigationSource}
                             />
                         ),
                     )}
-                    backgroundImage={data.header.BackgroundImage}
+                    backgroundImage={
+                        data.headerSectionData.backgroundImageSource
+                    }
                 />
             }
             productsSection={
                 <CategoryProducts
                     breadcrumbComposition={
                         <Breadcrumb
-                            icon={data.navbar.icon}
-                            arrow={data.navbar.arrow}
+                            icon={data.breadcrumbSectionData.homeIconSource}
+                            arrow={data.breadcrumbSectionData.arrowIconSource}
                             category={categoryDetails.title}
                         />
                     }
@@ -77,9 +101,13 @@ export const CategoryPage: FunctionComponent = () => {
                                 actionButton={
                                     <Fragment>
                                         <ButtonElement
-                                            title={data.buttons.book.title}
+                                            title={
+                                                data.cardsButtonSectionData.book
+                                                    .label
+                                            }
                                             url={`${
-                                                data.buttons.book.url
+                                                data.cardsButtonSectionData.book
+                                                    .navigationSource
                                             }&text=Olá, tudo bem?%0AGostaria de fazer uma reserva:%0A- Produto: ${
                                                 product.productName
                                             }%0A- Código do produto: ${
@@ -90,10 +118,14 @@ export const CategoryPage: FunctionComponent = () => {
                                         />
 
                                         <ButtonElement
-                                            title={data.buttons.seeMore.title}
+                                            title={
+                                                data.cardsButtonSectionData
+                                                    .seeMore.label
+                                            }
                                             url={`/${product.categorySlug}/${product.slug}`}
                                             variant={
-                                                data.buttons.seeMore.variant
+                                                data.cardsButtonSectionData
+                                                    .seeMore.variant
                                             }
                                         />
                                     </Fragment>
@@ -104,7 +136,7 @@ export const CategoryPage: FunctionComponent = () => {
             }
             otherCategoriesSection={
                 <OtherCategories
-                    title="Outras máquinas"
+                    title={data.otherCategoriesSectionData.title}
                     cardsComposition={
                         <SliderCards
                             mobileSlidePerView={1}
@@ -125,31 +157,33 @@ export const CategoryPage: FunctionComponent = () => {
                                 ))}
                         />
                     }
-                    buttonsComposition={data.arrowButton.map(button => (
-                        <NextPreviousButton
-                            key={categoryDetails.slug}
-                            icon={button.icon}
-                            className={button.className}
-                        />
-                    ))}
+                    buttonsComposition={data.otherCategoriesSectionData.buttons.map(
+                        button => (
+                            <NextPreviousButton
+                                key={categoryDetails.slug}
+                                icon={button.iconSource}
+                                className={button.className}
+                            />
+                        ),
+                    )}
                 />
             }
             footer={
                 <Fragment>
                     <Footer
-                        footerHeadline={data.footer.principal}
-                        networkTitle={data.footer.networkTitle}
-                        networksComposition={data.header.socialNetworks.map(
+                        footerHeadline={data.footerSectionData.headline}
+                        networkTitle={data.footerSectionData.networks.title}
+                        networksComposition={data.footerSectionData.networks.socialNetworks.map(
                             socialNetwork => (
                                 <SocialNetwork
-                                    key={socialNetwork.url}
-                                    icon={socialNetwork.icon}
-                                    url={socialNetwork.url}
+                                    key={socialNetwork.navigationSource}
+                                    icon={socialNetwork.iconSource}
+                                    url={socialNetwork.navigationSource}
                                 />
                             ),
                         )}
-                        contactTitle={data.footer.contactTitle}
-                        contactInfoComposition={data.footer.contactInfo.map(
+                        contactTitle={data.footerSectionData.contacts.title}
+                        contactInfoComposition={data.footerSectionData.contacts.info.map(
                             info => (
                                 <ContactInfo
                                     key={info.url}
@@ -159,21 +193,29 @@ export const CategoryPage: FunctionComponent = () => {
                                 />
                             ),
                         )}
-                        locationTitle={data.footer.locationTitle}
-                        address={data.footer.address}
-                        locationLinkTitle={data.footer.locationLinkTitle}
-                        url={data.footer.locationLink}
+                        locationTitle={data.footerSectionData.location.title}
+                        address={data.footerSectionData.location.address}
+                        locationLinkTitle={
+                            data.footerSectionData.location.linkTitle
+                        }
+                        url={data.footerSectionData.location.navigationSource}
                         whatsappButtonElement={
                             <WhatsappButton
-                                icon={data.footer.whatsappButton.icon}
-                                url={data.footer.whatsappButton.url}
+                                icon={
+                                    data.footerSectionData.whatsappButton
+                                        .iconSource
+                                }
+                                url={
+                                    data.footerSectionData.whatsappButton
+                                        .navigationSource
+                                }
                             />
                         }
                     />
 
                     <CopyrightInfo
-                        copyrightMessage={data.copyrightInfo.message}
-                        companyName={data.copyrightInfo.companyName}
+                        copyrightMessage={data.copyrightSectionData.message}
+                        companyName={data.copyrightSectionData.companyName}
                     />
                 </Fragment>
             }

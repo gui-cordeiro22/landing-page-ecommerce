@@ -20,6 +20,9 @@ import { ContactInfo } from '../../components/compositions/contact-info';
 import { WhatsappButton } from '../../components/compositions/whatsapp-button';
 import { Loader } from '../../components/elements/loader';
 
+// Utils
+import { projectSlogan } from '../../utils/constants';
+
 // Stores
 import { useHomePageStores } from './home.stores';
 
@@ -34,10 +37,8 @@ export const HomePage: FunctionComponent = () => {
         fetchData();
     }, [fetchData]);
 
-    const tabTitle = document.title;
-
     if (!!isLoading || !data) {
-        return <Loader label="Carregando..." projectName={tabTitle} />;
+        return <Loader label="Carregando..." projectName={projectSlogan} />;
     }
 
     return (
