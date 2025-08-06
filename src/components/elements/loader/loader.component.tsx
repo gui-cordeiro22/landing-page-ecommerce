@@ -4,12 +4,20 @@ import { FunctionComponent } from 'react';
 // Styles
 import { Container, Label, LoaderElement } from './loader.styles';
 
-export const Loader: FunctionComponent = () => {
+// Types
+import { LoaderProps } from './loader.types';
+
+export const Loader: FunctionComponent<LoaderProps> = ({
+    projectName,
+    label,
+}) => {
     return (
         <Container>
             <LoaderElement />
 
-            <Label>Carregando...</Label>
+            <Label>{projectName}</Label>
+
+            <Label>{label}</Label>
         </Container>
     );
 };

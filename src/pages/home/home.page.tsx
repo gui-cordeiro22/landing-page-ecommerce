@@ -34,8 +34,10 @@ export const HomePage: FunctionComponent = () => {
         fetchData();
     }, [fetchData]);
 
+    const tabTitle = document.title;
+
     if (!!isLoading || !data) {
-        return <Loader />;
+        return <Loader label="Carregando..." projectName={tabTitle} />;
     }
 
     return (
