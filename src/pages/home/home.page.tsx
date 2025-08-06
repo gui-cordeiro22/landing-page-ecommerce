@@ -1,5 +1,5 @@
 // Dependencies
-import { Fragment, FunctionComponent } from 'react';
+import { Fragment, FunctionComponent, useEffect } from 'react';
 
 // Components
 import { Home } from '../../components/pages/home';
@@ -18,34 +18,47 @@ import { Footer } from '../../components/sections/footer';
 import { CopyrightInfo } from '../../components/compositions/copyright-info';
 import { ContactInfo } from '../../components/compositions/contact-info';
 import { WhatsappButton } from '../../components/compositions/whatsapp-button';
+import { Loader } from '../../components/elements/loader';
 
-// Data
-import { data } from './home.data';
+// Stores
+import { useHomePageStores } from './home.stores';
 
 export const HomePage: FunctionComponent = () => {
+    const { state, actions } = useHomePageStores();
+
+    const { data, isLoading } = state;
+
+    const { fetchData } = actions;
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
+
+    if (!!isLoading || !data) {
+        return <Loader />;
+    }
+
     return (
         <Home
             bannerSection={
                 <BannerSlider
-                    slides={data.banners.map(banner => (
+                    slides={data.bannerSectionData.map(banner => (
                         <Banner
-                            logo={banner.logo}
-                            backgoundImage={banner.backgroundImage}
+                            logo={banner.logoSource}
+                            backgoundImage={banner.backgroundImageSource}
                             title={banner.title}
-                            url={banner.productsAndServicesButton.url}
+                            url={banner.ctaButton.navigationSource}
                             socialNetworkCompositions={banner.socialNetworks.map(
                                 socialNetwork => (
                                     <SocialNetwork
-                                        key={socialNetwork.url}
-                                        url={socialNetwork.url}
-                                        icon={socialNetwork.icon}
+                                        key={socialNetwork.navigationSource}
+                                        url={socialNetwork.navigationSource}
+                                        icon={socialNetwork.iconSource}
                                     />
                                 ),
                             )}
                             productsAndServicesButtonElement={
-                                <div>
-                                    {banner.productsAndServicesButton.title}
-                                </div>
+                                <div>{banner.ctaButton.title}</div>
                             }
                         />
                     ))}
@@ -53,9 +66,9 @@ export const HomePage: FunctionComponent = () => {
             }
             productsAndServicesSection={
                 <ProductsAndServices
-                    id={data.productsAndServices.id}
-                    title={data.productsAndServices.title}
-                    categoryCompositions={data.productsAndServices.categories.map(
+                    id={data.productsAndServicesSectionData.id}
+                    title={data.productsAndServicesSectionData.title}
+                    categoryCompositions={data.productsAndServicesSectionData.categories.map(
                         category => (
                             <ProductAndServicesCard
                                 key={category.slug}
@@ -71,13 +84,13 @@ export const HomePage: FunctionComponent = () => {
             }
             highlightsSection={
                 <Highlights
-                    title={data.highlights.title}
+                    title={data.highlightsSectionData.title}
                     productCompositions={
                         <SliderCards
                             mobileSlidePerView={1}
                             mediumSlidePerView={2}
                             largeSlidePerView={4}
-                            cards={data.highlights.productsComposition.map(
+                            cards={data.highlightsSectionData.productsComposition.map(
                                 product => (
                                     <HighlightCard
                                         key={product.slug}
@@ -95,14 +108,26 @@ export const HomePage: FunctionComponent = () => {
                     buttons={
                         <Fragment>
                             <NextPreviousButton
-                                key={data.highlights.buttons.leftIcon}
-                                icon={data.highlights.buttons.leftIcon}
+                                key={
+                                    data.highlightsSectionData.actionButtons
+                                        .leftIcon
+                                }
+                                icon={
+                                    data.highlightsSectionData.actionButtons
+                                        .leftIcon
+                                }
                                 className="swiper-button-prev"
                             />
 
                             <NextPreviousButton
-                                key={data.highlights.buttons.rightIcon}
-                                icon={data.highlights.buttons.rightIcon}
+                                key={
+                                    data.highlightsSectionData.actionButtons
+                                        .rightIcon
+                                }
+                                icon={
+                                    data.highlightsSectionData.actionButtons
+                                        .rightIcon
+                                }
                                 className="swiper-button-next"
                             />
                         </Fragment>
@@ -111,32 +136,34 @@ export const HomePage: FunctionComponent = () => {
             }
             geometricDividerSection={
                 <GeometricDivider
-                    backgroundImage={data.geometricDivider.backgroundImage}
+                    backgroundImage={
+                        data.ourHistorySectionData.geometricDividerSource
+                    }
                 />
             }
             ourHistorySection={
                 <OurHistory
-                    titleSection={data.ourHistory.titleSection}
-                    headline={data.ourHistory.headline}
-                    content={data.ourHistory.content}
+                    titleSection={data.ourHistorySectionData.title}
+                    headline={data.ourHistorySectionData.headline}
+                    content={data.ourHistorySectionData.content}
                 />
             }
             footerSection={
                 <Fragment>
                     <Footer
-                        footerHeadline={data.footer.principal}
-                        networkTitle={data.footer.networkTitle}
-                        networksComposition={data.footer.socialNetworks.map(
+                        footerHeadline={data.footerSectionData.headline}
+                        networkTitle={data.footerSectionData.networks.title}
+                        networksComposition={data.footerSectionData.networks.socialNetworks.map(
                             socialNetwork => (
                                 <SocialNetwork
-                                    key={socialNetwork.url}
-                                    icon={socialNetwork.icon}
-                                    url={socialNetwork.url}
+                                    key={socialNetwork.navigationSource}
+                                    icon={socialNetwork.iconSource}
+                                    url={socialNetwork.navigationSource}
                                 />
                             ),
                         )}
-                        contactTitle={data.footer.contactTitle}
-                        contactInfoComposition={data.footer.contactInfo.map(
+                        contactTitle={data.footerSectionData.contacts.title}
+                        contactInfoComposition={data.footerSectionData.contacts.info.map(
                             info => (
                                 <ContactInfo
                                     key={info.url}
@@ -146,21 +173,29 @@ export const HomePage: FunctionComponent = () => {
                                 />
                             ),
                         )}
-                        locationTitle={data.footer.locationTitle}
-                        address={data.footer.address}
-                        locationLinkTitle={data.footer.locationLinkTitle}
-                        url={data.footer.locationLink}
+                        locationTitle={data.footerSectionData.location.title}
+                        address={data.footerSectionData.location.address}
+                        locationLinkTitle={
+                            data.footerSectionData.location.linkTitle
+                        }
+                        url={data.footerSectionData.location.navigationSource}
                         whatsappButtonElement={
                             <WhatsappButton
-                                icon={data.footer.whatsappButton.icon}
-                                url={data.footer.whatsappButton.url}
+                                icon={
+                                    data.footerSectionData.whatsappButton
+                                        .iconSource
+                                }
+                                url={
+                                    data.footerSectionData.whatsappButton
+                                        .navigationSource
+                                }
                             />
                         }
                     />
 
                     <CopyrightInfo
-                        copyrightMessage={data.copyrightInfo.message}
-                        companyName={data.copyrightInfo.companyName}
+                        copyrightMessage={data.copyrightSectionData.message}
+                        companyName={data.copyrightSectionData.companyName}
                     />
                 </Fragment>
             }

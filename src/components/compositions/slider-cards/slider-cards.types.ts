@@ -8,7 +8,7 @@ export type SliderCardsData = {
 };
 
 export type SliderCardsElements = {
-    cards: ReactNode[];
+    cards?: ReactNode[];
 };
 
 export type SliderCardsProps = SliderCardsData & SliderCardsElements;

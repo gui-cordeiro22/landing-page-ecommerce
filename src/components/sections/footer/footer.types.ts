@@ -2,13 +2,13 @@
 import { ReactNode } from 'react';
 
 export type FooterData = {
-    footerHeadline: string;
-    networkTitle: string;
-    contactTitle: string;
-    locationTitle: string;
-    address: string[];
-    locationLinkTitle: string;
-    url: string;
+    footerHeadline?: string;
+    networkTitle?: string;
+    contactTitle?: string;
+    locationTitle?: string;
+    address?: string[];
+    locationLinkTitle?: string;
+    url?: string;
 };
 
 export type FooterElement = {

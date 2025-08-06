@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 
 export type HighlightsData = {
-    title: string;
+    title?: string;
 };
 
 export type HighlightsElements = {

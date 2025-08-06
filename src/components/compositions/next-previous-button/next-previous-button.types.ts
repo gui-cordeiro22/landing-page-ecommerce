@@ -1,5 +1,5 @@
 export type NextPreviousButtonData = {
-    icon: string;
+    icon?: string;
     className: string;
 };
 

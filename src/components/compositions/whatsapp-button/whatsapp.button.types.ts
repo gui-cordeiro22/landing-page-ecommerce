@@ -1,6 +1,6 @@
 export type WhatsappButtonData = {
-    url: string;
-    icon: string;
+    url?: string;
+    icon?: string;
 };
 
 export type WhatsappButtonProps = WhatsappButtonData;
