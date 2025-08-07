@@ -6,29 +6,29 @@ import { ProductsAndServicesCardProps } from './products-and-services-card.types
 
 // Styles
 import {
-  BackgroundImage,
-  Container,
-  ContentCardWrapper,
-  Description,
-  DescriptionWrapper,
-  Title,
+    BackgroundImage,
+    Container,
+    ContentCardWrapper,
+    Description,
+    DescriptionWrapper,
+    Title,
 } from './products-and-services-card.styles';
 
 export const ProductAndServicesCard: FunctionComponent<
-  ProductsAndServicesCardProps
+    ProductsAndServicesCardProps
 > = ({ image, title, content, icon, slug }) => {
-  return (
-    <Container href={`/${slug}`}>
-      <BackgroundImage style={{ backgroundImage: `url(${image})` }} />
+    return (
+        <Container href={`/${slug}`}>
+            <BackgroundImage style={{ backgroundImage: `url(${image})` }} />
 
-      <ContentCardWrapper>
-        <Title>{title}</Title>
+            <ContentCardWrapper>
+                <Title>{title}</Title>
 
-        <DescriptionWrapper>
-          <Description>{content}</Description>
-        </DescriptionWrapper>
-        <img src={icon} />
-      </ContentCardWrapper>
-    </Container>
-  );
+                <DescriptionWrapper>
+                    <Description>{content}</Description>
+                </DescriptionWrapper>
+                <img src={icon} />
+            </ContentCardWrapper>
+        </Container>
+    );
 };

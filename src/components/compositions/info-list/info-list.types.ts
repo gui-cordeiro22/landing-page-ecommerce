@@ -1,6 +1,6 @@
 export type InfoListData = {
-  subtitle: string;
-  content: string[];
+    subtitle: string;
+    content: string[];
 };
 
 export type InfoListProps = InfoListData;

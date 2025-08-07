@@ -1,9 +1,8 @@
 // Dependencies
-import { Fragment, FunctionComponent } from 'react';
+import { Fragment, FunctionComponent, useEffect } from 'react';
 
 // Components
 import { Home } from '../../components/pages/home';
-// import { PaginationDot } from '../../components/compositions/pagination-dot';
 import { BannerSlider } from '../../components/compositions/banner-slider';
 import { Banner } from '../../components/sections/banner';
 import { ProductsAndServices } from '../../components/sections/products-and-services';
@@ -19,146 +18,195 @@ import { Footer } from '../../components/sections/footer';
 import { CopyrightInfo } from '../../components/compositions/copyright-info';
 import { ContactInfo } from '../../components/compositions/contact-info';
 import { WhatsappButton } from '../../components/compositions/whatsapp-button';
+import { Loader } from '../../components/elements/loader';
 
-// Data
-import { data } from './home.data';
+// Utils
+import { projectSlogan } from '../../utils/constants';
+
+// Stores
+import { useHomePageStores } from './home.stores';
 
 export const HomePage: FunctionComponent = () => {
-  return (
-    <Home
-      bannerSection={
-        <BannerSlider
-          slides={data.banners.map(banner => (
-            <Banner
-              logo={banner.logo}
-              backgoundImage={banner.backgroundImage}
-              title={banner.title}
-              url={banner.productsAndServicesButton.url}
-              socialNetworkCompositions={banner.socialNetworks.map(
-                socialNetwork => (
-                  <SocialNetwork
-                    key={socialNetwork.url}
-                    url={socialNetwork.url}
-                    icon={socialNetwork.icon}
-                  />
-                ),
-              )}
-              productsAndServicesButtonElement={
-                <div>{banner.productsAndServicesButton.title}</div>
-              }
-            />
-          ))}
-        />
-      }
-      productsAndServicesSection={
-        <ProductsAndServices
-          id={data.productsAndServices.id}
-          title={data.productsAndServices.title}
-          categoryCompositions={data.productsAndServices.categories.map(
-            category => (
-              <ProductAndServicesCard
-                key={category.slug}
-                image={category.image}
-                title={category.title}
-                content={category.content}
-                icon={category.icon}
-                slug={category.slug}
-              />
-            ),
-          )}
-        />
-      }
-      highlightsSection={
-        <Highlights
-          title={data.highlights.title}
-          productCompositions={
-            <SliderCards
-              mobileSlidePerView={1}
-              mediumSlidePerView={2}
-              largeSlidePerView={4}
-              cards={data.highlights.productsComposition.map(product => (
-                <HighlightCard
-                  key={product.slug}
-                  image={product.image}
-                  productName={product.productName}
-                  productCode={product.productCode}
-                  titleButton="Conheça"
-                  categorySlug={product.categorySlug}
-                  slug={product.slug}
-                />
-              ))}
-            />
-          }
-          buttons={
-            <Fragment>
-              <NextPreviousButton
-                key={data.highlights.buttons.leftIcon}
-                icon={data.highlights.buttons.leftIcon}
-                className="swiper-button-prev"
-              />
+    const { state, actions } = useHomePageStores();
 
-              <NextPreviousButton
-                key={data.highlights.buttons.rightIcon}
-                icon={data.highlights.buttons.rightIcon}
-                className="swiper-button-next"
-              />
-            </Fragment>
-          }
-        />
-      }
-      geometricDividerSection={
-        <GeometricDivider
-          backgroundImage={data.geometricDivider.backgroundImage}
-        />
-      }
-      ourHistorySection={
-        <OurHistory
-          titleSection={data.ourHistory.titleSection}
-          headline={data.ourHistory.headline}
-          content={data.ourHistory.content}
-        />
-      }
-      footerSection={
-        <Fragment>
-          <Footer
-            footerHeadline={data.footer.principal}
-            networkTitle={data.footer.networkTitle}
-            networksComposition={data.footer.socialNetworks.map(
-              socialNetwork => (
-                <SocialNetwork
-                  key={socialNetwork.url}
-                  icon={socialNetwork.icon}
-                  url={socialNetwork.url}
+    const { data, isLoading } = state;
+
+    const { fetchData } = actions;
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
+
+    if (!!isLoading || !data) {
+        return (
+            <Loader
+                label="Carregando as informações do site"
+                projectName={projectSlogan}
+            />
+        );
+    }
+
+    return (
+        <Home
+            bannerSection={
+                <BannerSlider
+                    slides={data.bannerSectionData.map(banner => (
+                        <Banner
+                            logo={banner.logoSource}
+                            backgoundImage={banner.backgroundImageSource}
+                            title={banner.title}
+                            url={banner.ctaButton.navigationSource}
+                            socialNetworkCompositions={banner.socialNetworks.map(
+                                socialNetwork => (
+                                    <SocialNetwork
+                                        key={socialNetwork.navigationSource}
+                                        url={socialNetwork.navigationSource}
+                                        icon={socialNetwork.iconSource}
+                                    />
+                                ),
+                            )}
+                            productsAndServicesButtonElement={
+                                <div>{banner.ctaButton.title}</div>
+                            }
+                        />
+                    ))}
                 />
-              ),
-            )}
-            contactTitle={data.footer.contactTitle}
-            contactInfoComposition={data.footer.contactInfo.map(info => (
-              <ContactInfo
-                key={info.url}
-                title={info.title}
-                number={info.number}
-                url={info.url}
-              />
-            ))}
-            locationTitle={data.footer.locationTitle}
-            address={data.footer.address}
-            locationLinkTitle={data.footer.locationLinkTitle}
-            url={data.footer.locationLink}
-            whatsappButtonElement={
-              <WhatsappButton
-                icon={data.footer.whatsappButton.icon}
-                url={data.footer.whatsappButton.url}
-              />
             }
-          />
+            productsAndServicesSection={
+                <ProductsAndServices
+                    id={data.productsAndServicesSectionData.id}
+                    title={data.productsAndServicesSectionData.title}
+                    categoryCompositions={data.productsAndServicesSectionData.categories.map(
+                        category => (
+                            <ProductAndServicesCard
+                                key={category.slug}
+                                image={category.image}
+                                title={category.title}
+                                content={category.content}
+                                icon={category.icon}
+                                slug={category.slug}
+                            />
+                        ),
+                    )}
+                />
+            }
+            highlightsSection={
+                <Highlights
+                    title={data.highlightsSectionData.title}
+                    productCompositions={
+                        <SliderCards
+                            mobileSlidePerView={1}
+                            mediumSlidePerView={2}
+                            largeSlidePerView={4}
+                            cards={data.highlightsSectionData.productsComposition.map(
+                                product => (
+                                    <HighlightCard
+                                        key={product.slug}
+                                        image={product.image}
+                                        productName={product.productName}
+                                        productCode={product.productCode}
+                                        titleButton="Conheça"
+                                        categorySlug={product.categorySlug}
+                                        slug={product.slug}
+                                    />
+                                ),
+                            )}
+                        />
+                    }
+                    buttons={
+                        <Fragment>
+                            <NextPreviousButton
+                                key={
+                                    data.highlightsSectionData.actionButtons
+                                        .leftIcon
+                                }
+                                icon={
+                                    data.highlightsSectionData.actionButtons
+                                        .leftIcon
+                                }
+                                className="swiper-button-prev"
+                            />
 
-          <CopyrightInfo
-            copyrightMessage={data.copyrightInfo.message}
-            companyName={data.copyrightInfo.companyName}
-          />
-        </Fragment>
-      }
-    />
-  );
+                            <NextPreviousButton
+                                key={
+                                    data.highlightsSectionData.actionButtons
+                                        .rightIcon
+                                }
+                                icon={
+                                    data.highlightsSectionData.actionButtons
+                                        .rightIcon
+                                }
+                                className="swiper-button-next"
+                            />
+                        </Fragment>
+                    }
+                />
+            }
+            geometricDividerSection={
+                <GeometricDivider
+                    backgroundImage={
+                        data.ourHistorySectionData.geometricDividerSource
+                    }
+                />
+            }
+            ourHistorySection={
+                <OurHistory
+                    titleSection={data.ourHistorySectionData.title}
+                    headline={data.ourHistorySectionData.headline}
+                    content={data.ourHistorySectionData.content}
+                />
+            }
+            footerSection={
+                <Fragment>
+                    <Footer
+                        footerHeadline={data.footerSectionData.headline}
+                        networkTitle={data.footerSectionData.networks.title}
+                        networksComposition={data.footerSectionData.networks.socialNetworks.map(
+                            socialNetwork => (
+                                <SocialNetwork
+                                    key={socialNetwork.navigationSource}
+                                    icon={socialNetwork.iconSource}
+                                    url={socialNetwork.navigationSource}
+                                />
+                            ),
+                        )}
+                        contactTitle={data.footerSectionData.contacts.title}
+                        contactInfoComposition={data.footerSectionData.contacts.info.map(
+                            info => (
+                                <ContactInfo
+                                    key={info.url}
+                                    title={info.title}
+                                    number={info.number}
+                                    url={info.url}
+                                />
+                            ),
+                        )}
+                        locationTitle={data.footerSectionData.location.title}
+                        address={data.footerSectionData.location.address}
+                        locationLinkTitle={
+                            data.footerSectionData.location.linkTitle
+                        }
+                        url={data.footerSectionData.location.navigationSource}
+                        whatsappButtonElement={
+                            <WhatsappButton
+                                icon={
+                                    data.footerSectionData.whatsappButton
+                                        .iconSource
+                                }
+                                url={
+                                    data.footerSectionData.whatsappButton
+                                        .navigationSource
+                                }
+                            />
+                        }
+                    />
+
+                    <CopyrightInfo
+                        copyrightMessage={data.copyrightSectionData.message}
+                        companyName={data.copyrightSectionData.companyName}
+                    />
+                </Fragment>
+            }
+        />
+    );
 };

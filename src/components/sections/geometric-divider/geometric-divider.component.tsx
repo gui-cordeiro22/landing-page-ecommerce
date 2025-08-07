@@ -8,7 +8,7 @@ import { GeometricDividerProps } from './geometric-divider.types';
 import { Container } from './geometric-divider.styles';
 
 export const GeometricDivider: FunctionComponent<GeometricDividerProps> = ({
-  backgroundImage,
+    backgroundImage,
 }) => {
-  return <Container src={backgroundImage} />;
+    return <Container src={backgroundImage} />;
 };

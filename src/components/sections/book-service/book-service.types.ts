@@ -2,12 +2,12 @@
 import { ReactNode } from 'react';
 
 export type BookServiceData = {
-  id: string;
-  title: string;
+    id: string;
+    title: string;
 };
 
 export type BookServiceElement = {
-  actionButtonComposition: ReactNode;
+    actionButtonComposition: ReactNode;
 };
 
 export type BookServiceProps = BookServiceData & BookServiceElement;

@@ -5,21 +5,21 @@ import { FunctionComponent, Fragment } from 'react';
 import { ServiceProps } from './service.type';
 
 export const Service: FunctionComponent<ServiceProps> = ({
-  bannerSection,
-  aboutOurServiceSection,
-  carouselSection,
-  bookServiceSection,
-  specificationsSection,
-  footerSection,
+    bannerSection,
+    aboutOurServiceSection,
+    carouselSection,
+    bookServiceSection,
+    specificationsSection,
+    footerSection,
 }) => {
-  return (
-    <Fragment>
-      {bannerSection}
-      {aboutOurServiceSection}
-      {carouselSection}
-      {bookServiceSection}
-      {specificationsSection}
-      {footerSection}
-    </Fragment>
-  );
+    return (
+        <Fragment>
+            {bannerSection}
+            {aboutOurServiceSection}
+            {carouselSection}
+            {bookServiceSection}
+            {specificationsSection}
+            {footerSection}
+        </Fragment>
+    );
 };

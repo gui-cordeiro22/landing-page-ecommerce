@@ -1,5 +1,5 @@
 // Dependencies
-import { Fragment, FunctionComponent } from 'react';
+import { Fragment, FunctionComponent, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 // Components
@@ -19,149 +19,203 @@ import { Footer } from '../../components/sections/footer';
 import { ContactInfo } from '../../components/compositions/contact-info';
 import { WhatsappButton } from '../../components/compositions/whatsapp-button';
 import { CopyrightInfo } from '../../components/compositions/copyright-info';
+import { Loader } from '../../components/elements/loader';
 
-// Data
-import { data } from './category.data';
+// Utils
+import { projectSlogan } from '../../utils/constants';
+
+// Helpers
+import { formatWhatsappUrl } from '../../utils/helpers/format-whatsapp-url';
+
+// Stores
 import { categories } from '../../stores/categories';
 import { products } from '../../stores/products';
+import { useCategoryPageStores } from './category.stores';
 
 export const CategoryPage: FunctionComponent = () => {
-  const { categorySlug } = useParams();
+    const { categorySlug } = useParams();
 
-  const categoryDetails =
-    categories.find(category => category.slug === categorySlug) ??
-    categories[0];
+    const categoryDetails =
+        categories.find(category => category.slug === categorySlug) ??
+        categories[0];
 
-  return (
-    <Category
-      header={
-        <Header
-          logo={data.header.logo}
-          socialNetworks={data.header.socialNetworks.map(socialNetwork => (
-            <SocialNetwork
-              key={socialNetwork.url}
-              icon={socialNetwork.icon}
-              url={socialNetwork.url}
-            />
-          ))}
-          backgroundImage={data.header.BackgroundImage}
-        />
-      }
-      productsSection={
-        <CategoryProducts
-          breadcrumbComposition={
-            <Breadcrumb
-              icon={data.navbar.icon}
-              arrow={data.navbar.arrow}
-              category={categoryDetails.title}
-            />
-          }
-          title={categoryDetails.title}
-          description={categoryDetails.description}
-          productsComposition={products
-            .filter(product => product.categorySlug === categoryDetails.slug)
-            .map(product => (
-              <CategoryProductsCard
-                key={product.slug}
-                image={product.image}
-                title={product.productName}
-                description={product.description}
-                powerDetail={<Badge content={product.powerDetail} />}
-                actionButton={
-                  <Fragment>
-                    <ButtonElement
-                      title={data.buttons.book.title}
-                      url={`${
-                        data.buttons.book.url
-                      }&text=Olá, tudo bem?%0AGostaria de fazer uma reserva:%0A- Produto: ${
-                        product.productName
-                      }%0A- Código do produto: ${
-                        product.productCode === '' ? '-' : product.productCode
-                      }`}
-                    />
+    const { state, actions } = useCategoryPageStores();
 
-                    <ButtonElement
-                      title={data.buttons.seeMore.title}
-                      url={`/${product.categorySlug}/${product.slug}`}
-                      variant={data.buttons.seeMore.variant}
-                    />
-                  </Fragment>
-                }
-              />
-            ))}
-        />
-      }
-      otherCategoriesSection={
-        <OtherCategories
-          title="Outras máquinas"
-          cardsComposition={
-            <SliderCards
-              mobileSlidePerView={1}
-              mediumSlidePerView={2}
-              largeSlidePerView={3}
-              cards={categories
-                .filter(category => category.slug !== categorySlug)
-                .map(category => (
-                  <OtherCategoriesCards
-                    key={category.title}
-                    image={category.image}
-                    productName={category.title}
-                    slug={category.slug}
-                    icon={category.icon}
-                  />
-                ))}
+    const { data, isLoading } = state;
+
+    const { fetchData } = actions;
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
+
+    if (!!isLoading || !data) {
+        return (
+            <Loader
+                label={`Buscando informações sobre: ${categoryDetails.title}`}
+                projectName={projectSlogan}
             />
-          }
-          buttonsComposition={data.arrowButton.map(button => (
-            <NextPreviousButton
-              key={categoryDetails.slug}
-              icon={button.icon}
-              className={button.className}
-            />
-          ))}
-        />
-      }
-      footer={
-        <Fragment>
-          <Footer
-            footerHeadline={data.footer.principal}
-            networkTitle={data.footer.networkTitle}
-            networksComposition={data.header.socialNetworks.map(
-              socialNetwork => (
-                <SocialNetwork
-                  key={socialNetwork.url}
-                  icon={socialNetwork.icon}
-                  url={socialNetwork.url}
+        );
+    }
+    return (
+        <Category
+            header={
+                <Header
+                    logo={data.headerSectionData.logoSource}
+                    socialNetworks={data.headerSectionData.socialNetworks.map(
+                        socialNetwork => (
+                            <SocialNetwork
+                                key={socialNetwork.navigationSource}
+                                icon={socialNetwork.iconSource}
+                                url={socialNetwork.navigationSource}
+                            />
+                        ),
+                    )}
+                    backgroundImage={
+                        data.headerSectionData.backgroundImageSource
+                    }
                 />
-              ),
-            )}
-            contactTitle={data.footer.contactTitle}
-            contactInfoComposition={data.footer.contactInfo.map(info => (
-              <ContactInfo
-                key={info.url}
-                title={info.title}
-                number={info.number}
-                url={info.url}
-              />
-            ))}
-            locationTitle={data.footer.locationTitle}
-            address={data.footer.address}
-            locationLinkTitle={data.footer.locationLinkTitle}
-            url={data.footer.locationLink}
-            whatsappButtonElement={
-              <WhatsappButton
-                icon={data.footer.whatsappButton.icon}
-                url={data.footer.whatsappButton.url}
-              />
             }
-          />
+            productsSection={
+                <CategoryProducts
+                    breadcrumbComposition={
+                        <Breadcrumb
+                            icon={data.breadcrumbSectionData.homeIconSource}
+                            arrow={data.breadcrumbSectionData.arrowIconSource}
+                            category={categoryDetails.title}
+                        />
+                    }
+                    title={categoryDetails.title}
+                    description={categoryDetails.description}
+                    productsComposition={products
+                        .filter(
+                            product =>
+                                product.categorySlug === categoryDetails.slug,
+                        )
+                        .map(product => (
+                            <CategoryProductsCard
+                                key={product.slug}
+                                image={product.image}
+                                title={product.productName}
+                                description={product.description}
+                                powerDetail={
+                                    <Badge content={product.powerDetail} />
+                                }
+                                actionButton={
+                                    <Fragment>
+                                        <ButtonElement
+                                            title={
+                                                data.cardsButtonSectionData.book
+                                                    .label
+                                            }
+                                            url={formatWhatsappUrl(
+                                                product.productName,
+                                                product.productCode,
+                                            )}
+                                        />
 
-          <CopyrightInfo
-            copyrightMessage={data.copyrightInfo.message}
-            companyName={data.copyrightInfo.companyName}
-          />
-        </Fragment>
-      }
-    />
-  );
+                                        <ButtonElement
+                                            title={
+                                                data.cardsButtonSectionData
+                                                    .seeMore.label
+                                            }
+                                            url={`/${product.categorySlug}/${product.slug}`}
+                                            variant={
+                                                data.cardsButtonSectionData
+                                                    .seeMore.variant
+                                            }
+                                        />
+                                    </Fragment>
+                                }
+                            />
+                        ))}
+                />
+            }
+            otherCategoriesSection={
+                <OtherCategories
+                    title={data.otherCategoriesSectionData.title}
+                    cardsComposition={
+                        <SliderCards
+                            mobileSlidePerView={1}
+                            mediumSlidePerView={2}
+                            largeSlidePerView={3}
+                            cards={categories
+                                .filter(
+                                    category => category.slug !== categorySlug,
+                                )
+                                .map(category => (
+                                    <OtherCategoriesCards
+                                        key={category.title}
+                                        image={category.image}
+                                        productName={category.title}
+                                        slug={category.slug}
+                                        icon={category.icon}
+                                    />
+                                ))}
+                        />
+                    }
+                    buttonsComposition={data.otherCategoriesSectionData.buttons.map(
+                        button => (
+                            <NextPreviousButton
+                                key={categoryDetails.slug}
+                                icon={button.iconSource}
+                                className={button.className}
+                            />
+                        ),
+                    )}
+                />
+            }
+            footer={
+                <Fragment>
+                    <Footer
+                        footerHeadline={data.footerSectionData.headline}
+                        networkTitle={data.footerSectionData.networks.title}
+                        networksComposition={data.footerSectionData.networks.socialNetworks.map(
+                            socialNetwork => (
+                                <SocialNetwork
+                                    key={socialNetwork.navigationSource}
+                                    icon={socialNetwork.iconSource}
+                                    url={socialNetwork.navigationSource}
+                                />
+                            ),
+                        )}
+                        contactTitle={data.footerSectionData.contacts.title}
+                        contactInfoComposition={data.footerSectionData.contacts.info.map(
+                            info => (
+                                <ContactInfo
+                                    key={info.url}
+                                    title={info.title}
+                                    number={info.number}
+                                    url={info.url}
+                                />
+                            ),
+                        )}
+                        locationTitle={data.footerSectionData.location.title}
+                        address={data.footerSectionData.location.address}
+                        locationLinkTitle={
+                            data.footerSectionData.location.linkTitle
+                        }
+                        url={data.footerSectionData.location.navigationSource}
+                        whatsappButtonElement={
+                            <WhatsappButton
+                                icon={
+                                    data.footerSectionData.whatsappButton
+                                        .iconSource
+                                }
+                                url={
+                                    data.footerSectionData.whatsappButton
+                                        .navigationSource
+                                }
+                            />
+                        }
+                    />
+
+                    <CopyrightInfo
+                        copyrightMessage={data.copyrightSectionData.message}
+                        companyName={data.copyrightSectionData.companyName}
+                    />
+                </Fragment>
+            }
+        />
+    );
 };

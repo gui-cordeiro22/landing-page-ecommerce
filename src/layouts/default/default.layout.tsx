@@ -2,7 +2,7 @@
 import { Fragment, FunctionComponent, PropsWithChildren } from 'react';
 
 export const DefaultLayout: FunctionComponent<PropsWithChildren> = ({
-  children,
+    children,
 }) => {
-  return <Fragment>{children}</Fragment>;
+    return <Fragment>{children}</Fragment>;
 };

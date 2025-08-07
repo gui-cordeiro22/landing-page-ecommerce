@@ -6,25 +6,25 @@ import { HeaderProps } from './header.types';
 
 // Styles
 import {
-  Container,
-  ContentWrapper,
-  SocialNetworksWrapper,
+    Container,
+    ContentWrapper,
+    SocialNetworksWrapper,
 } from './header.styles';
 
 export const Header: FunctionComponent<HeaderProps> = ({
-  logo,
-  socialNetworks,
-  backgroundImage,
+    logo,
+    socialNetworks,
+    backgroundImage,
 }) => {
-  return (
-    <Container backgroundImage={backgroundImage}>
-      <ContentWrapper>
-        <a href="/" target="_self" rel="noreferrer">
-          <img src={logo} alt="" />
-        </a>
+    return (
+        <Container backgroundImage={backgroundImage}>
+            <ContentWrapper>
+                <a href="/" target="_self" rel="noreferrer">
+                    <img src={logo} alt="" />
+                </a>
 
-        <SocialNetworksWrapper>{socialNetworks}</SocialNetworksWrapper>
-      </ContentWrapper>
-    </Container>
-  );
+                <SocialNetworksWrapper>{socialNetworks}</SocialNetworksWrapper>
+            </ContentWrapper>
+        </Container>
+    );
 };

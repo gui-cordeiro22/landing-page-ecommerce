@@ -12,28 +12,28 @@ const ProductPage = lazy(() => import('../pages/product'));
 const ServicePage = lazy(() => import('../pages/service'));
 
 export const ApplicationRoutes: FunctionComponent = () => {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<RouteValidator component={Home} />} />
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<RouteValidator component={Home} />} />
 
-        <Route
-          path="/:categorySlug"
-          element={<RouteValidator component={CategoryPage} />}
-        />
+                <Route
+                    path="/:categorySlug"
+                    element={<RouteValidator component={CategoryPage} />}
+                />
 
-        <Route
-          path="/:categorySlug/:productSlug"
-          element={<RouteValidator component={ProductPage} />}
-        />
+                <Route
+                    path="/:categorySlug/:productSlug"
+                    element={<RouteValidator component={ProductPage} />}
+                />
 
-        <Route
-          path="/perfuracao-em-concreto"
-          element={<RouteValidator component={ServicePage} />}
-        />
+                <Route
+                    path="/perfuracao-em-concreto"
+                    element={<RouteValidator component={ServicePage} />}
+                />
 
-        <Route path="*" element={<Navigate to={{ pathname: '/' }} />} />
-      </Routes>
-    </BrowserRouter>
-  );
+                <Route path="*" element={<Navigate to={{ pathname: '/' }} />} />
+            </Routes>
+        </BrowserRouter>
+    );
 };

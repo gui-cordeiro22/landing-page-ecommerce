@@ -1,6 +1,6 @@
 export type CopyrightInfoData = {
-  copyrightMessage: string;
-  companyName: string;
+    copyrightMessage?: string;
+    companyName?: string;
 };
 
 export type CopyrightInfoProps = CopyrightInfoData;

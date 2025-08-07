@@ -1,14 +1,16 @@
 // Dependencies
-import { Fragment, FunctionComponent } from 'react';
+import { Fragment, FunctionComponent, useEffect } from 'react';
 
 // Components
 import { Service } from '../../components/pages/service';
 import { SocialNetwork } from '../../components/compositions/social-network';
 import { BannerBookServicePage } from '../../components/sections/banner-book-service-page';
 import { BookButton } from '../../components/elements/book-button';
-import { AboutOurService } from '../../components/sections/about-our-service';
+import {
+    AboutOurService,
+    AboutOurServiceItem,
+} from '../../components/sections/about-our-service';
 import { ServiceImageCarousel } from '../../components/compositions/service-image-carousel';
-import { PaginationDot } from '../../components/compositions/pagination-dot';
 import { BookService } from '../../components/sections/book-service';
 import { Specifications } from '../../components/sections/specifications';
 import { SpecificationsList } from '../../components/compositions/specifications-list';
@@ -16,157 +18,217 @@ import { Footer } from '../../components/sections/footer';
 import { ContactInfo } from '../../components/compositions/contact-info';
 import { WhatsappButton } from '../../components/compositions/whatsapp-button';
 import { CopyrightInfo } from '../../components/compositions/copyright-info';
+import { Loader } from '../../components/elements/loader';
 
-// Data
-import { data } from './service.data';
+// Utils
+import { projectSlogan } from '../../utils/constants';
+
+// Stores
+import { useServicePageStores } from './service.stores';
 
 export const ServicePage: FunctionComponent = () => {
-  return (
-    <Service
-      bannerSection={
-        <BannerBookServicePage
-          logo={data.banner.logo}
-          mobileLogo={data.banner.mobileLogo}
-          backgoundImage={data.banner.backgroundImage}
-          title={data.banner.titleInfos}
-          socialNetworkCompositions={data.banner.socialNetworks.map(
-            socialNetwork => (
-              <SocialNetwork
-                key={socialNetwork.url}
-                icon={socialNetwork.icon}
-                url={socialNetwork.url}
-              />
-            ),
-          )}
-          bookServiceButtonElement={
-            <BookButton
-              title={data.banner.bookButton.title}
-              url={data.banner.bookButton.url}
-              width={320}
-            />
-          }
-        />
-      }
-      aboutOurServiceSection={
-        <AboutOurService
-          title={data.aboutOurService.title}
-          firstSectionContent={data.aboutOurService.firstSectionContents.map(
-            content => (
-              <SpecificationsList
-                key={content.id}
-                subtitle={content.subtitle}
-                content={content.content}
-              />
-            ),
-          )}
-          lastSectionContent={data.aboutOurService.lastSectionContents.map(
-            content => (
-              <SpecificationsList
-                key={content.id}
-                subtitle={content.subtitle}
-                content={content.content}
-              />
-            ),
-          )}
-          firstImage={data.aboutOurService.firstImage}
-          secondImage={data.aboutOurService.secondImage}
-          isImageBefore
-          buttonElementComposition={
-            <BookButton
-              title={data.aboutOurService.bookButton.title}
-              url={data.aboutOurService.bookButton.url}
-              width={320}
-            />
-          }
-        />
-      }
-      carouselSection={
-        <ServiceImageCarousel
-          title={data.carouselSection.title}
-          content={data.carouselSection.contents}
-          images={data.carouselSection.images}
-          paginationDotElement={data.carouselSection.paginatioDots.map(
-            paginationDot => (
-              <PaginationDot
-                key={paginationDot.id}
-                isSelected={paginationDot.isSelected}
-                handleClick={window.open}
-              />
-            ),
-          )}
-          handleClick={window.open}
-        />
-      }
-      bookServiceSection={
-        <BookService
-          id={data.bookServiceSection.id}
-          title={data.bookServiceSection.title}
-          actionButtonComposition={
-            <BookButton
-              title={data.bookServiceSection.bookButton.title}
-              url={data.bookServiceSection.bookButton.url}
-              width={280}
-              hasVariant
-            />
-          }
-        />
-      }
-      specificationsSection={
-        <Specifications
-          video={data.specificationsAssets.video}
-          specificationsListElement={data.specifications.map(specification => (
-            <SpecificationsList
-              key={specification.id}
-              subtitle={specification.subtitle}
-              content={specification.content}
-              hasVariant
-            />
-          ))}
-          titleButton={data.specificationsData.title}
-          url={data.specificationsData.url}
-        />
-      }
-      footerSection={
-        <Fragment>
-          <Footer
-            footerHeadline={data.footer.principal}
-            networkTitle={data.footer.networkTitle}
-            networksComposition={data.banner.socialNetworks.map(
-              socialNetwork => (
-                <SocialNetwork
-                  key={socialNetwork.url}
-                  icon={socialNetwork.icon}
-                  url={socialNetwork.url}
-                />
-              ),
-            )}
-            contactTitle={data.footer.contactTitle}
-            contactInfoComposition={
-              <ContactInfo
-                key={data.footer.contactInfo.url}
-                title={data.footer.contactInfo.title}
-                number={data.footer.contactInfo.number}
-                url={data.footer.contactInfo.url}
-              />
-            }
-            locationTitle={data.footer.locationTitle}
-            address={data.footer.address}
-            locationLinkTitle={data.footer.locationLinkTitle}
-            url={data.footer.locationLink}
-            whatsappButtonElement={
-              <WhatsappButton
-                icon={data.footer.whatsappButton.icon}
-                url={data.footer.whatsappButton.url}
-              />
-            }
-          />
+    const { state, actions } = useServicePageStores();
 
-          <CopyrightInfo
-            copyrightMessage={data.copyrightInfo.message}
-            companyName={data.copyrightInfo.companyName}
-          />
-        </Fragment>
-      }
-    />
-  );
+    const { data, isLoading } = state;
+
+    const { fetchServicesData } = actions;
+
+    useEffect(() => {
+        fetchServicesData();
+    }, [fetchServicesData]);
+
+    if (!!isLoading || !data) {
+        return (
+            <Loader
+                label="Buscando dados sobre: Perfuração em concreto"
+                projectName={projectSlogan}
+            />
+        );
+    }
+
+    return (
+        <Service
+            bannerSection={
+                <BannerBookServicePage
+                    logo={data.headerSectionData.logoSource}
+                    mobileLogo={data.headerSectionData.mobileLogoSource}
+                    backgoundImage={
+                        data.bannerSectionData.backgroundImageSource
+                    }
+                    title={data.bannerSectionData.highlightTexts}
+                    socialNetworkCompositions={(
+                        data.headerSectionData.socialNetworks ?? []
+                    ).map((socialNetwork, index) => (
+                        <SocialNetwork
+                            key={`social-network-${index}`}
+                            icon={socialNetwork.iconSource}
+                            url={socialNetwork.navigationSource}
+                        />
+                    ))}
+                    bookServiceButtonElement={
+                        <BookButton
+                            title={data.bookServiceSectionData.ctaButton.label}
+                            url={
+                                data.bookServiceSectionData.ctaButton
+                                    .navigationSource
+                            }
+                            width={320}
+                        />
+                    }
+                />
+            }
+            aboutOurServiceSection={
+                <AboutOurService
+                    title={data.aboutOurServiceSectionData.title}
+                    firstSectionCompositions={
+                        <AboutOurServiceItem
+                            title={data.aboutOurServiceSectionData.title}
+                            imageSource={
+                                data.aboutOurServiceSectionData
+                                    .firstSectionContents.imageSource
+                            }
+                            variant="initial"
+                            contentSectionCompositions={(
+                                data.aboutOurServiceSectionData
+                                    .firstSectionContents.contents ?? []
+                            ).map((content, index) => (
+                                <SpecificationsList
+                                    key={`first-section-content-${index}`}
+                                    subtitle={content.subtitle}
+                                    content={content.content}
+                                />
+                            ))}
+                        />
+                    }
+                    buttonElementComposition={
+                        <BookButton
+                            title={
+                                data.aboutOurServiceSectionData.ctaButton.label
+                            }
+                            url={
+                                data.aboutOurServiceSectionData.ctaButton
+                                    .navigationSource
+                            }
+                            width={320}
+                        />
+                    }
+                    lastSectionCompositions={
+                        <AboutOurServiceItem
+                            title={data.aboutOurServiceSectionData.title}
+                            imageSource={
+                                data.aboutOurServiceSectionData
+                                    .lastSectionContents.imageSource
+                            }
+                            variant="final"
+                            contentSectionCompositions={(
+                                data.aboutOurServiceSectionData
+                                    .lastSectionContents.contents ?? []
+                            ).map((content, index) => (
+                                <SpecificationsList
+                                    key={`first-section-content-${index}`}
+                                    subtitle={content.subtitle}
+                                    content={content.content}
+                                />
+                            ))}
+                        />
+                    }
+                />
+            }
+            carouselSection={
+                <ServiceImageCarousel
+                    title={data.carouselSectionData.title}
+                    content={data.carouselSectionData.contents}
+                    images={data.carouselSectionData.imagesSource}
+                />
+            }
+            bookServiceSection={
+                <BookService
+                    id="data.bookServiceSectionData.id"
+                    title={data.bookServiceSectionData.title}
+                    actionButtonComposition={
+                        <BookButton
+                            title={data.bookServiceSectionData.ctaButton.label}
+                            url={
+                                data.bookServiceSectionData.ctaButton
+                                    .navigationSource
+                            }
+                            width={280}
+                            hasVariant
+                        />
+                    }
+                />
+            }
+            specificationsSection={
+                <Specifications
+                    video={data.specificationsSectionData.mediaSource}
+                    specificationsListElement={(
+                        data.specificationsSectionData.specifications ?? []
+                    ).map((specification, index) => (
+                        <SpecificationsList
+                            key={`specification-${index}`}
+                            subtitle={specification.subtitle}
+                            content={specification.content}
+                            hasVariant
+                        />
+                    ))}
+                    titleButton={data.specificationsSectionData.ctaButton.label}
+                    url={
+                        data.specificationsSectionData.ctaButton
+                            .navigationSource
+                    }
+                />
+            }
+            footerSection={
+                <Fragment>
+                    <Footer
+                        footerHeadline={data.footerSectionData.headline}
+                        networkTitle={data.footerSectionData.networks.title}
+                        networksComposition={(
+                            data.footerSectionData.networks.socialNetworks ?? []
+                        ).map((socialNetwork, index) => (
+                            <SocialNetwork
+                                key={`socialNetwork-${index}`}
+                                icon={socialNetwork.iconSource}
+                                url={socialNetwork.navigationSource}
+                            />
+                        ))}
+                        contactTitle={data.footerSectionData.contacts.title}
+                        contactInfoComposition={(
+                            data.footerSectionData.contacts.info ?? []
+                        ).map((info, index) => (
+                            <ContactInfo
+                                key={`contact-info-${index}`}
+                                title={info.title}
+                                number={info.number}
+                                url={info.url}
+                            />
+                        ))}
+                        locationTitle={data.footerSectionData.location.title}
+                        address={data.footerSectionData.location.address}
+                        locationLinkTitle={
+                            data.footerSectionData.location.linkTitle
+                        }
+                        url={data.footerSectionData.location.navigationSource}
+                        whatsappButtonElement={
+                            <WhatsappButton
+                                icon={
+                                    data.footerSectionData.whatsappButton
+                                        .iconSource
+                                }
+                                url={
+                                    data.footerSectionData.whatsappButton
+                                        .navigationSource
+                                }
+                            />
+                        }
+                    />
+
+                    <CopyrightInfo
+                        copyrightMessage={data.copyrightSectionData.message}
+                        companyName={data.copyrightSectionData.companyName}
+                    />
+                </Fragment>
+            }
+        />
+    );
 };

@@ -6,24 +6,24 @@ import { DescriptionProductListProps } from './description-product.types';
 
 // Styles
 import {
-  Container,
-  ContentWrapper,
-  Divider,
-  Title,
+    Container,
+    ContentWrapper,
+    Divider,
+    Title,
 } from './description-product.styles';
 
 export const DescriptionProduct: FunctionComponent<
-  DescriptionProductListProps
+    DescriptionProductListProps
 > = ({ title, listComposition }) => {
-  return (
-    <Container>
-      <ContentWrapper>
-        <Divider />
+    return (
+        <Container>
+            <ContentWrapper>
+                <Divider />
 
-        <Title>{title}</Title>
+                <Title>{title}</Title>
 
-        {listComposition}
-      </ContentWrapper>
-    </Container>
-  );
+                {listComposition}
+            </ContentWrapper>
+        </Container>
+    );
 };

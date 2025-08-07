@@ -1,5 +1,5 @@
 export type BadgeData = {
-  content?: string;
+    content?: string;
 };
 
 export type BadgeProps = BadgeData;

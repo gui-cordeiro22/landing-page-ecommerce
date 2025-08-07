@@ -8,12 +8,12 @@ import { NextPreviousButtonProps } from './next-previous-button.types';
 import { Container, Icon } from './next-previous-button.styles';
 
 export const NextPreviousButton: FunctionComponent<NextPreviousButtonProps> = ({
-  icon,
-  className,
+    icon,
+    className,
 }) => {
-  return (
-    <Container>
-      <Icon src={icon} className={className} />
-    </Container>
-  );
+    return (
+        <Container>
+            <Icon src={icon} className={className} />
+        </Container>
+    );
 };

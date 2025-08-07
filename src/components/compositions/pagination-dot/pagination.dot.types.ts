@@ -1,10 +1,10 @@
 export type PaginationDotData = {
-  isSelected: boolean;
-  variant?: string;
+    isSelected: boolean;
+    variant?: string;
 };
 
 export type PaginationDotAction = {
-  handleClick: () => void;
+    handleClick: () => void;
 };
 
 export type PaginationDotProps = PaginationDotData & PaginationDotAction;

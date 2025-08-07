@@ -1,3 +1,6 @@
-import { AboutOurService } from './about-our-service.component';
+import {
+    AboutOurService,
+    AboutOurServiceItem,
+} from './about-our-service.component';
 
-export { AboutOurService };
+export { AboutOurService, AboutOurServiceItem };

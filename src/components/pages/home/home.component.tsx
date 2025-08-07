@@ -5,21 +5,21 @@ import { Fragment, FunctionComponent } from 'react';
 import { HomeProps } from './home.types';
 
 export const Home: FunctionComponent<HomeProps> = ({
-  bannerSection,
-  productsAndServicesSection,
-  highlightsSection,
-  geometricDividerSection,
-  ourHistorySection,
-  footerSection,
+    bannerSection,
+    productsAndServicesSection,
+    highlightsSection,
+    geometricDividerSection,
+    ourHistorySection,
+    footerSection,
 }) => {
-  return (
-    <Fragment>
-      {bannerSection}
-      {productsAndServicesSection}
-      {highlightsSection}
-      {geometricDividerSection}
-      {ourHistorySection}
-      {footerSection}
-    </Fragment>
-  );
+    return (
+        <Fragment>
+            {bannerSection}
+            {productsAndServicesSection}
+            {highlightsSection}
+            {geometricDividerSection}
+            {ourHistorySection}
+            {footerSection}
+        </Fragment>
+    );
 };

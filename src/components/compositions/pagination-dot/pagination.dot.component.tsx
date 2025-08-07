@@ -8,15 +8,15 @@ import { PaginationDotProps } from './pagination.dot.types';
 import { DotElement } from './pagination.dot.styles';
 
 export const PaginationDot: FunctionComponent<PaginationDotProps> = ({
-  isSelected,
-  variant,
-  handleClick,
+    isSelected,
+    variant,
+    handleClick,
 }) => {
-  return (
-    <DotElement
-      onClick={handleClick}
-      isSelected={isSelected}
-      variant={variant}
-    />
-  );
+    return (
+        <DotElement
+            onClick={handleClick}
+            isSelected={isSelected}
+            variant={variant}
+        />
+    );
 };

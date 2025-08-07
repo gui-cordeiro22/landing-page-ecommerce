@@ -8,15 +8,15 @@ import { ButtonElementProps } from './button.types';
 import { Button, Container } from './button.styles';
 
 export const ButtonElement: FunctionComponent<ButtonElementProps> = ({
-  title,
-  url,
-  variant,
+    title,
+    url,
+    variant,
 }) => {
-  return (
-    <Container>
-      <Button href={url} rel="noreferrer" variantColor={variant}>
-        {title}
-      </Button>
-    </Container>
-  );
+    return (
+        <Container>
+            <Button href={url} rel="noreferrer" variantColor={variant}>
+                {title}
+            </Button>
+        </Container>
+    );
 };
