@@ -8,7 +8,6 @@ import { BannerBookServicePage } from '../../components/sections/banner-book-ser
 import { BookButton } from '../../components/elements/book-button';
 import { AboutOurService } from '../../components/sections/about-our-service';
 import { ServiceImageCarousel } from '../../components/compositions/service-image-carousel';
-import { PaginationDot } from '../../components/compositions/pagination-dot';
 import { BookService } from '../../components/sections/book-service';
 import { Specifications } from '../../components/sections/specifications';
 import { SpecificationsList } from '../../components/compositions/specifications-list';
@@ -29,15 +28,15 @@ export const ServicePage: FunctionComponent = () => {
                     mobileLogo={data.banner.mobileLogo}
                     backgoundImage={data.banner.backgroundImage}
                     title={data.banner.titleInfos}
-                    socialNetworkCompositions={data.banner.socialNetworks.map(
-                        socialNetwork => (
-                            <SocialNetwork
-                                key={socialNetwork.url}
-                                icon={socialNetwork.icon}
-                                url={socialNetwork.url}
-                            />
-                        ),
-                    )}
+                    socialNetworkCompositions={(
+                        data.banner.socialNetworks ?? []
+                    ).map(socialNetwork => (
+                        <SocialNetwork
+                            key={socialNetwork.url}
+                            icon={socialNetwork.icon}
+                            url={socialNetwork.url}
+                        />
+                    ))}
                     bookServiceButtonElement={
                         <BookButton
                             title={data.banner.bookButton.title}
@@ -50,24 +49,24 @@ export const ServicePage: FunctionComponent = () => {
             aboutOurServiceSection={
                 <AboutOurService
                     title={data.aboutOurService.title}
-                    firstSectionContent={data.aboutOurService.firstSectionContents.map(
-                        content => (
-                            <SpecificationsList
-                                key={content.id}
-                                subtitle={content.subtitle}
-                                content={content.content}
-                            />
-                        ),
-                    )}
-                    lastSectionContent={data.aboutOurService.lastSectionContents.map(
-                        content => (
-                            <SpecificationsList
-                                key={content.id}
-                                subtitle={content.subtitle}
-                                content={content.content}
-                            />
-                        ),
-                    )}
+                    firstSectionContent={(
+                        data.aboutOurService.firstSectionContents ?? []
+                    ).map(content => (
+                        <SpecificationsList
+                            key={content.id}
+                            subtitle={content.subtitle}
+                            content={content.content}
+                        />
+                    ))}
+                    lastSectionContent={(
+                        data.aboutOurService.lastSectionContents ?? []
+                    ).map(content => (
+                        <SpecificationsList
+                            key={content.id}
+                            subtitle={content.subtitle}
+                            content={content.content}
+                        />
+                    ))}
                     firstImage={data.aboutOurService.firstImage}
                     secondImage={data.aboutOurService.secondImage}
                     isImageBefore
@@ -85,15 +84,6 @@ export const ServicePage: FunctionComponent = () => {
                     title={data.carouselSection.title}
                     content={data.carouselSection.contents}
                     images={data.carouselSection.images}
-                    paginationDotElement={data.carouselSection.paginatioDots.map(
-                        paginationDot => (
-                            <PaginationDot
-                                key={paginationDot.id}
-                                isSelected={paginationDot.isSelected}
-                                handleClick={window.open}
-                            />
-                        ),
-                    )}
                     handleClick={window.open}
                 />
             }
@@ -114,7 +104,7 @@ export const ServicePage: FunctionComponent = () => {
             specificationsSection={
                 <Specifications
                     video={data.specificationsAssets.video}
-                    specificationsListElement={data.specifications.map(
+                    specificationsListElement={(data.specifications ?? []).map(
                         specification => (
                             <SpecificationsList
                                 key={specification.id}
@@ -133,15 +123,15 @@ export const ServicePage: FunctionComponent = () => {
                     <Footer
                         footerHeadline={data.footer.principal}
                         networkTitle={data.footer.networkTitle}
-                        networksComposition={data.banner.socialNetworks.map(
-                            socialNetwork => (
-                                <SocialNetwork
-                                    key={socialNetwork.url}
-                                    icon={socialNetwork.icon}
-                                    url={socialNetwork.url}
-                                />
-                            ),
-                        )}
+                        networksComposition={(
+                            data.banner.socialNetworks ?? []
+                        ).map(socialNetwork => (
+                            <SocialNetwork
+                                key={socialNetwork.url}
+                                icon={socialNetwork.icon}
+                                url={socialNetwork.url}
+                            />
+                        ))}
                         contactTitle={data.footer.contactTitle}
                         contactInfoComposition={
                             <ContactInfo
