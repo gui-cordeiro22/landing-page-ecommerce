@@ -10,7 +10,7 @@ import { BannerSliderProps } from './banner-slider.types';
 export const BannerSlider: FunctionComponent<BannerSliderProps> = ({
     slides,
 }) => {
-    const banners = [...slides];
+    const banners = [...(slides ?? [])];
 
     const [currentIndex, setCurrentIndex] = useState(0);
 
