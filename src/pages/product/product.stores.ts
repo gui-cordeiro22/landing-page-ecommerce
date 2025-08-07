@@ -46,7 +46,7 @@ export const useProductPageStores = (): ProductPageStores => {
                 });
 
                 console.error(
-                    'Erro em consultar os dados da página inicial:',
+                    'Erro em consultar os dados da página de produtos:',
                     error,
                 );
 
