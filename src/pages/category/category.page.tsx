@@ -49,7 +49,7 @@ export const CategoryPage: FunctionComponent = () => {
     if (!!isLoading || !data) {
         return (
             <Loader
-                label={`Buscando informações de: ${categoryDetails.title}`}
+                label={`Buscando informações sobre: ${categoryDetails.title}`}
                 projectName={projectSlogan}
             />
         );
