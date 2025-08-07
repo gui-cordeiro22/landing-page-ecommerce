@@ -24,11 +24,13 @@ import { Loader } from '../../components/elements/loader';
 // Utils
 import { projectSlogan } from '../../utils/constants';
 
+// Helpers
+import { formatWhatsappUrl } from '../../utils/helpers/format-whatsapp-url';
+
 // Stores
 import { categories } from '../../stores/categories';
 import { products } from '../../stores/products';
 import { useCategoryPageStores } from './category.stores';
-import { formatWhatsappUrl } from '../../utils/helpers/format-whatsapp-url';
 
 export const CategoryPage: FunctionComponent = () => {
     const { categorySlug } = useParams();

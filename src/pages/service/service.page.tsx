@@ -6,7 +6,10 @@ import { Service } from '../../components/pages/service';
 import { SocialNetwork } from '../../components/compositions/social-network';
 import { BannerBookServicePage } from '../../components/sections/banner-book-service-page';
 import { BookButton } from '../../components/elements/book-button';
-import { AboutOurService } from '../../components/sections/about-our-service';
+import {
+    AboutOurService,
+    AboutOurServiceItem,
+} from '../../components/sections/about-our-service';
 import { ServiceImageCarousel } from '../../components/compositions/service-image-carousel';
 import { BookService } from '../../components/sections/book-service';
 import { Specifications } from '../../components/sections/specifications';
@@ -77,29 +80,26 @@ export const ServicePage: FunctionComponent = () => {
             aboutOurServiceSection={
                 <AboutOurService
                     title={data.aboutOurServiceSectionData.title}
-                    firstSectionContent={(
-                        data.aboutOurServiceSectionData.firstSectionContents ??
-                        []
-                    ).map((content, index) => (
-                        <SpecificationsList
-                            key={`list-item-${index}`}
-                            subtitle={content.subtitle}
-                            content={content.content}
+                    firstSectionCompositions={
+                        <AboutOurServiceItem
+                            title={data.aboutOurServiceSectionData.title}
+                            imageSource={
+                                data.aboutOurServiceSectionData
+                                    .firstSectionContents.imageSource
+                            }
+                            variant="initial"
+                            contentSectionCompositions={(
+                                data.aboutOurServiceSectionData
+                                    .firstSectionContents.contents ?? []
+                            ).map((content, index) => (
+                                <SpecificationsList
+                                    key={`first-section-content-${index}`}
+                                    subtitle={content.subtitle}
+                                    content={content.content}
+                                />
+                            ))}
                         />
-                    ))}
-                    lastSectionContent={(
-                        data.aboutOurServiceSectionData.lastSectionContents ??
-                        []
-                    ).map((content, index) => (
-                        <SpecificationsList
-                            key={`second-list-item-${index}`}
-                            subtitle={content.subtitle}
-                            content={content.content}
-                        />
-                    ))}
-                    firstImage=""
-                    secondImage=""
-                    isImageBefore
+                    }
                     buttonElementComposition={
                         <BookButton
                             title={
@@ -112,6 +112,26 @@ export const ServicePage: FunctionComponent = () => {
                             width={320}
                         />
                     }
+                    lastSectionCompositions={
+                        <AboutOurServiceItem
+                            title={data.aboutOurServiceSectionData.title}
+                            imageSource={
+                                data.aboutOurServiceSectionData
+                                    .lastSectionContents.imageSource
+                            }
+                            variant="final"
+                            contentSectionCompositions={(
+                                data.aboutOurServiceSectionData
+                                    .lastSectionContents.contents ?? []
+                            ).map((content, index) => (
+                                <SpecificationsList
+                                    key={`first-section-content-${index}`}
+                                    subtitle={content.subtitle}
+                                    content={content.content}
+                                />
+                            ))}
+                        />
+                    }
                 />
             }
             carouselSection={
@@ -119,7 +139,6 @@ export const ServicePage: FunctionComponent = () => {
                     title={data.carouselSectionData.title}
                     content={data.carouselSectionData.contents}
                     images={data.carouselSectionData.imagesSource}
-                    handleClick={() => console.log('Image clicked')}
                 />
             }
             bookServiceSection={

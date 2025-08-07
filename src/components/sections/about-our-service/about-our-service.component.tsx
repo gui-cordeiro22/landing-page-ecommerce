@@ -1,58 +1,54 @@
 // Dependencies
-import { FunctionComponent } from 'react';
+import { Fragment, FunctionComponent } from 'react';
 
 // Styles
 import {
-    Container,
-    ContentWrapper,
-    SubjectWrapper,
-    Image,
-    TextWrapper,
-    Title,
-    Content,
+    AboutOurServiceContainer,
+    AboutOurServiceContentWrapper,
+    AboutOurServiceItemSubjectWrapper,
+    AboutOurServiceItemImage,
+    AboutOurServiceItemTextWrapper,
+    AboutOurServiceItemTitle,
 } from './about-our-service.styles';
 
 // Types
-import { AboutOurServiceProps } from './about-our-service.types';
+import {
+    AboutOurServiceItemProps,
+    AboutOurServiceProps,
+} from './about-our-service.types';
 
 export const AboutOurService: FunctionComponent<AboutOurServiceProps> = ({
-    title,
-    firstSectionContent,
-    lastSectionContent,
-    firstImage,
-    secondImage,
-    isImageBefore,
+    firstSectionCompositions,
+    lastSectionCompositions,
     buttonElementComposition,
 }) => {
     return (
-        <Container>
-            <ContentWrapper>
-                <SubjectWrapper isBefore={isImageBefore}>
-                    <Image src={firstImage} />
-
-                    <TextWrapper>
-                        <Title>{title}</Title>
-
-                        {firstSectionContent.map(contentValue => (
-                            <Content>{contentValue}</Content>
-                        ))}
-                    </TextWrapper>
-                </SubjectWrapper>
+        <AboutOurServiceContainer>
+            <AboutOurServiceContentWrapper>
+                {firstSectionCompositions}
 
                 {buttonElementComposition}
 
-                <SubjectWrapper isBefore={!isImageBefore}>
-                    <Image src={secondImage} />
+                {lastSectionCompositions}
+            </AboutOurServiceContentWrapper>
+        </AboutOurServiceContainer>
+    );
+};
 
-                    <TextWrapper>
-                        <Title>{title}</Title>
+export const AboutOurServiceItem: FunctionComponent<
+    AboutOurServiceItemProps
+> = ({ contentSectionCompositions, title, imageSource, variant }) => {
+    return (
+        <Fragment>
+            <AboutOurServiceItemSubjectWrapper variant={variant}>
+                <AboutOurServiceItemImage src={imageSource} />
 
-                        {lastSectionContent.map(contentValue => (
-                            <Content>{contentValue}</Content>
-                        ))}
-                    </TextWrapper>
-                </SubjectWrapper>
-            </ContentWrapper>
-        </Container>
+                <AboutOurServiceItemTextWrapper>
+                    <AboutOurServiceItemTitle>{title}</AboutOurServiceItemTitle>
+
+                    {contentSectionCompositions}
+                </AboutOurServiceItemTextWrapper>
+            </AboutOurServiceItemSubjectWrapper>
+        </Fragment>
     );
 };

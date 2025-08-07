@@ -37,7 +37,9 @@ export const Footer: FunctionComponent<FooterProps> = ({
     return (
         <Container>
             <ContentWrapper>
-                <Headline>{footerHeadline}</Headline>
+                <Headline
+                    dangerouslySetInnerHTML={{ __html: footerHeadline }}
+                />
 
                 <NetworksInfoWrapper>
                     <Title>{networkTitle}</Title>
@@ -60,7 +62,7 @@ export const Footer: FunctionComponent<FooterProps> = ({
                     </LocationTitleWrapper>
 
                     <LocationContentWrapper>
-                        {address.map(addressItem => (
+                        {(address ?? []).map(addressItem => (
                             <Address key={addressItem}>{addressItem}</Address>
                         ))}
 

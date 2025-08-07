@@ -4,9 +4,4 @@ export type ServiceImageCarouselData = {
     content: string[];
 };
 
-export type ServiceImagesCarouselAction = {
-    handleClick: () => void;
-};
-
-export type ServiceImageCarouselProps = ServiceImageCarouselData &
-    ServiceImagesCarouselAction;
+export type ServiceImageCarouselProps = ServiceImageCarouselData;

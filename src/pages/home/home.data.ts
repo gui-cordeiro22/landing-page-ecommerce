@@ -86,7 +86,7 @@ export const data: HomePageProps = {
 
     footerSectionData: {
         headline:
-            'A Casa do Martelete é especializada em locação de máquinas e equipamentos para construção civil.',
+            '<strong>Casa do Martelete</strong> é especializada em locação de máquinas e equipamentos para construção civil.',
         networks: {
             title: 'Nossas redes',
             socialNetworks: [

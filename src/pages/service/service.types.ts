@@ -14,14 +14,18 @@ export type AboutOurServiceSectionData = {
     title: string;
     firstSectionContents: {
         imageSource?: string;
-        subtitle: string;
-        content: string;
-    }[];
+        contents: {
+            subtitle: string;
+            content: string;
+        }[];
+    };
     lastSectionContents: {
         imageSource?: string;
-        subtitle: string;
-        content: string;
-    }[];
+        contents: {
+            subtitle: string;
+            content: string;
+        }[];
+    };
     ctaButton: { label: string; navigationSource: string };
 };
 

@@ -38,7 +38,12 @@ export const HomePage: FunctionComponent = () => {
     }, [fetchData]);
 
     if (!!isLoading || !data) {
-        return <Loader label="Carregando..." projectName={projectSlogan} />;
+        return (
+            <Loader
+                label="Carregando as informações do site"
+                projectName={projectSlogan}
+            />
+        );
     }
 
     return (

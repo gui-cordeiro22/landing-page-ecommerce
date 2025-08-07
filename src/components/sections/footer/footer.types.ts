@@ -2,7 +2,7 @@
 import { ReactNode } from 'react';
 
 export type FooterData = {
-    footerHeadline?: string;
+    footerHeadline: string;
     networkTitle?: string;
     contactTitle?: string;
     locationTitle?: string;

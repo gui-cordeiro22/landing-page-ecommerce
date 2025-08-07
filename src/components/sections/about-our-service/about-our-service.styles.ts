@@ -1,7 +1,7 @@
 // Dependencies
 import styled, { css } from 'styled-components';
 
-export const Container = styled.div`
+export const AboutOurServiceContainer = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9,7 +9,7 @@ export const Container = styled.div`
     width: 100%;
 `;
 
-export const ContentWrapper = styled.div`
+export const AboutOurServiceContentWrapper = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -32,11 +32,11 @@ export const ContentWrapper = styled.div`
     }
 `;
 
-type SubjectWrapperStyleProps = {
-    isBefore: boolean;
+type AboutOurServiceItemSubjectWrapperStyleProps = {
+    variant: 'initial' | 'final';
 };
 
-export const SubjectWrapper = styled.div<SubjectWrapperStyleProps>`
+export const AboutOurServiceItemSubjectWrapper = styled.div<AboutOurServiceItemSubjectWrapperStyleProps>`
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -44,23 +44,27 @@ export const SubjectWrapper = styled.div<SubjectWrapperStyleProps>`
     gap: 40px;
 
     @media (min-width: 1024px) {
-        flex-direction: row;
+        ${({ variant }) =>
+            variant === 'initial' &&
+            css`
+                flex-direction: row;
+            `}
 
-        ${({ isBefore }) =>
-            !isBefore &&
+        ${({ variant }) =>
+            variant === 'final' &&
             css`
                 flex-direction: row-reverse;
             `}
     }
 `;
 
-export const TextWrapper = styled.div`
+export const AboutOurServiceItemTextWrapper = styled.div`
     display: flex;
     flex-direction: column;
     gap: 40px;
 `;
 
-export const Title = styled.h3`
+export const AboutOurServiceItemTitle = styled.h3`
     font-family: 'Swiss 721';
     font-size: 32px;
     font-weight: 700;
@@ -69,15 +73,7 @@ export const Title = styled.h3`
     line-height: 40px;
 `;
 
-export const Content = styled.p`
-    font-family: 'Montserrat';
-    color: #fff;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 24px;
-`;
-
-export const Image = styled.img`
+export const AboutOurServiceItemImage = styled.img`
     width: 100%;
     border-radius: 4px;
 

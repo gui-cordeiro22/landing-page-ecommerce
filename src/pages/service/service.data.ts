@@ -36,40 +36,43 @@ export const data: ServicePageProps = {
     },
     aboutOurServiceSectionData: {
         title: 'Nosso serviço',
-        firstSectionContents: [
-            {
-                imageSource: imageMock.perfuracaoEmConcreto2,
+        firstSectionContents: {
+            imageSource: imageMock.perfuracaoEmConcreto2,
 
-                subtitle: 'Precisão e Segurança',
+            contents: [
+                {
+                    subtitle: 'Precisão e Segurança',
 
-                content:
-                    'Garantimos perfurações precisas e seguras com equipamentos de ponta, preservando a integridade do seu projeto.',
-            },
+                    content:
+                        'Garantimos perfurações precisas e seguras com equipamentos de ponta, preservando a integridade do seu projeto.',
+                },
 
-            {
-                subtitle: 'Tecnologia avançada',
+                {
+                    subtitle: 'Tecnologia avançada',
 
-                content:
-                    'Utilizamos tecnologia moderna para perfurações rápidas e eficientes, entregando resultados de alta qualidade.',
-            },
-        ],
-        lastSectionContents: [
-            {
-                imageSource: imageMock.perfuracaoEmConcreto3,
+                    content:
+                        'Utilizamos tecnologia moderna para perfurações rápidas e eficientes, entregando resultados de alta qualidade.',
+                },
+            ],
+        },
+        lastSectionContents: {
+            imageSource: imageMock.perfuracaoEmConcreto3,
+            contents: [
+                {
+                    subtitle: 'Experiência e Expertise',
 
-                subtitle: 'Experiência e Expertise',
+                    content:
+                        'Nossa equipe experiente oferece serviços de perfuração com conhecimento técnico, respeitando prazos e especificações.',
+                },
 
-                content:
-                    'Nossa equipe experiente oferece serviços de perfuração com conhecimento técnico, respeitando prazos e especificações.',
-            },
+                {
+                    subtitle: 'Atendimento Personalizado',
 
-            {
-                subtitle: 'Atendimento Personalizado',
-
-                content:
-                    'Oferecemos soluções sob medida para cada projeto, garantindo que suas necessidades sejam atendidas com excelência.',
-            },
-        ],
+                    content:
+                        'Oferecemos soluções sob medida para cada projeto, garantindo que suas necessidades sejam atendidas com excelência.',
+                },
+            ],
+        },
 
         ctaButton: {
             label: 'Agendar serviço',
@@ -127,7 +130,7 @@ export const data: ServicePageProps = {
 
     footerSectionData: {
         headline:
-            'A Casa do Martelete é especializada em locação de máquinas e equipamentos para construção civil.',
+            '<strong>Casa do Martelete</strong> é especializada em locação de máquinas e equipamentos para construção civil.',
         networks: {
             title: 'Nossas redes',
             socialNetworks: [
