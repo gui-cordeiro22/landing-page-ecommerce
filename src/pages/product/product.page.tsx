@@ -26,6 +26,9 @@ import { Loader } from '../../components/elements/loader';
 // Utils
 import { projectSlogan } from '../../utils/constants';
 
+// Helpers
+import { formatWhatsappUrl } from '../../utils/helpers/format-whatsapp-url';
+
 // Stores
 import { categories } from '../../stores/categories';
 import { products } from '../../stores/products';
@@ -113,30 +116,20 @@ export const ProductPage: FunctionComponent = () => {
                     actionButton={
                         <ButtonElement
                             title={data.showcaseButtonSection.label}
-                            url={`${
-                                data.showcaseButtonSection.navigationSource
-                            }&text=Olá, tudo bem?%0AGostaria de fazer uma reserva:%0A- Produto: ${
-                                productDetails.productName
-                            }%0A- Código do produto: ${
-                                productDetails.productCode === ''
-                                    ? '-'
-                                    : productDetails.productCode
-                            }`}
+                            url={formatWhatsappUrl(
+                                productDetails.productName,
+                                productDetails.productCode,
+                            )}
                         />
                     }
                     mobileActionButton={
                         <MobileButton
                             title={data.showcaseButtonSection.label}
                             productName={productDetails.productName}
-                            url={`${
-                                data.showcaseButtonSection.navigationSource
-                            }&text=Olá, tudo bem?%0AGostaria de fazer uma reserva:%0A- Produto: ${
-                                productDetails.productName
-                            }%0A- Código do produto: ${
-                                productDetails.productCode === ''
-                                    ? '-'
-                                    : productDetails.productCode
-                            }`}
+                            url={formatWhatsappUrl(
+                                productDetails.productName,
+                                productDetails.productCode,
+                            )}
                         />
                     }
                 />

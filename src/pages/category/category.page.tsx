@@ -28,6 +28,7 @@ import { projectSlogan } from '../../utils/constants';
 import { categories } from '../../stores/categories';
 import { products } from '../../stores/products';
 import { useCategoryPageStores } from './category.stores';
+import { formatWhatsappUrl } from '../../utils/helpers/format-whatsapp-url';
 
 export const CategoryPage: FunctionComponent = () => {
     const { categorySlug } = useParams();
@@ -105,16 +106,10 @@ export const CategoryPage: FunctionComponent = () => {
                                                 data.cardsButtonSectionData.book
                                                     .label
                                             }
-                                            url={`${
-                                                data.cardsButtonSectionData.book
-                                                    .navigationSource
-                                            }&text=Olá, tudo bem?%0AGostaria de fazer uma reserva:%0A- Produto: ${
-                                                product.productName
-                                            }%0A- Código do produto: ${
-                                                product.productCode === ''
-                                                    ? '-'
-                                                    : product.productCode
-                                            }`}
+                                            url={formatWhatsappUrl(
+                                                product.productName,
+                                                product.productCode,
+                                            )}
                                         />
 
                                         <ButtonElement
