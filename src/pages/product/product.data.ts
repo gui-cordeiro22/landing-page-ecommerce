@@ -34,8 +34,12 @@ export const data: ProductPageProps = {
     productsCompositionsSectionData: {
         products,
     },
-    navigationButtonsSectionData: {
-        previousNavigationButton: { iconSource: icons.arrowLeftLight },
-        nextNavigationButton: { iconSource: icons.arrowRightLight },
+    navigationButtonsSectionData: [
+        { iconSource: icons.arrowLeft, className: 'swiper-button-prev' },
+        { iconSource: icons.arrowRight, className: 'swiper-button-next' },
+    ],
+    mobileNavigationButtonsSectionData: {
+        previousIconSource: icons.arrowLeft,
+        nextIconSource: icons.arrowRight,
     },
 };

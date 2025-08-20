@@ -6,7 +6,7 @@ export type HighlightsData = {
 
 export type HighlightsElements = {
     productCompositions: ReactNode;
-    buttons?: ReactNode;
+    buttonsComposition?: ReactNode;
 };
 
 export type HighlightsProps = HighlightsData & HighlightsElements;

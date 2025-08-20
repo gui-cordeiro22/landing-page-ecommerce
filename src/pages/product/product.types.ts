@@ -18,10 +18,15 @@ export type ProductsCompositionsSectionData = {
     products: typeof products;
 };
 
-export type NavigationButtonsSectionData = {
-    previousNavigationButton: { iconSource: string };
-    nextNavigationButton: { iconSource: string };
+export type MobileNavigationButtonsSectionData = {
+    previousIconSource: string;
+    nextIconSource: string;
 };
+
+export type NavigationButtonsSectionData = {
+    iconSource: string;
+    className: string;
+}[];
 
 export type ProductPageData<T> = {
     data?: T;
@@ -34,6 +39,7 @@ export type ProductPageProps = {
     showcaseButtonSection: ShowcaseButtonSection;
     productsCompositionsSectionData: ProductsCompositionsSectionData;
     navigationButtonsSectionData: NavigationButtonsSectionData;
+    mobileNavigationButtonsSectionData: MobileNavigationButtonsSectionData;
 };
 
 export type ProductPageState = ProductPageData<ProductPageProps>;

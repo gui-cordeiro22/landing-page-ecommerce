@@ -9,7 +9,7 @@ import { Header } from '../../components/sections/header';
 import { SocialNetwork } from '../../components/compositions/social-network';
 import { CategoryProducts } from '../../components/sections/category-products';
 import { OtherCategories } from '../../components/sections/category-other-categories';
-import { NextPreviousButton } from '../../components/compositions/next-previous-button';
+import { NavigationIcon } from '../../components/compositions/navigation-icon';
 import { Breadcrumb } from '../../components/compositions/breadcrumb';
 import { CategoryProductsCard } from '../../components/compositions/category-products-card';
 import { Badge } from '../../components/elements/badge';
@@ -165,9 +165,9 @@ export const CategoryPage: FunctionComponent = () => {
                             }
                             buttonsComposition={data.otherCategoriesSectionData.buttons.map(
                                 button => (
-                                    <NextPreviousButton
+                                    <NavigationIcon
                                         key={categoryDetails.slug}
-                                        icon={button.iconSource}
+                                        iconSource={button.iconSource}
                                         className={button.className}
                                     />
                                 ),

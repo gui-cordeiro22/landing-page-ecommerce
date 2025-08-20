@@ -1,5 +1,5 @@
 // Dependencies
-import { FunctionComponent, useEffect } from 'react';
+import { Fragment, FunctionComponent, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 // Components
@@ -17,6 +17,7 @@ import { DescriptionProduct } from '../../components/compositions/description-pr
 import { InfoList } from '../../components/compositions/info-list';
 import { Highlights } from '../../components/sections/highlights';
 import { HighlightCard } from '../../components/compositions/highlight-card';
+import { NavigationIcon } from '../../components/compositions/navigation-icon';
 import { SliderCards } from '../../components/compositions/slider-cards';
 import { Loader } from '../../components/elements/loader';
 
@@ -112,12 +113,12 @@ export const ProductPage: FunctionComponent = () => {
                                         productDetails.carouselImage.caretDown
                                     }
                                     leftIcon={
-                                        data.navigationButtonsSectionData
-                                            .previousNavigationButton.iconSource
+                                        data.mobileNavigationButtonsSectionData
+                                            .previousIconSource
                                     }
                                     rightIcon={
-                                        data.navigationButtonsSectionData
-                                            .nextNavigationButton.iconSource
+                                        data.mobileNavigationButtonsSectionData
+                                            .nextIconSource
                                     }
                                 />
                             }
@@ -196,6 +197,15 @@ export const ProductPage: FunctionComponent = () => {
                                     ))}
                                 />
                             }
+                            buttonsComposition={(
+                                data.navigationButtonsSectionData ?? []
+                            ).map((button, index) => (
+                                <NavigationIcon
+                                    key={`navigation-button-${index}`}
+                                    iconSource={button.iconSource}
+                                    className={button.className}
+                                />
+                            ))}
                         />
                     }
                 />

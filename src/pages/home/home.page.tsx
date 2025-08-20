@@ -15,7 +15,7 @@ import { OurHistory } from '../../components/sections/our-history';
 import { ProductAndServicesCard } from '../../components/compositions/products-and-services-card';
 import { HighlightCard } from '../../components/compositions/highlight-card';
 import { SliderCards } from '../../components/compositions/slider-cards';
-import { NextPreviousButton } from '../../components/compositions/next-previous-button';
+import { NavigationIcon } from '../../components/compositions/navigation-icon';
 import { Loader } from '../../components/elements/loader';
 
 // Utils
@@ -131,26 +131,26 @@ export const HomePage: FunctionComponent = () => {
                                     )}
                                 />
                             }
-                            buttons={
+                            buttonsComposition={
                                 <Fragment>
-                                    <NextPreviousButton
+                                    <NavigationIcon
                                         key={
                                             data.highlightsSectionData
                                                 .actionButtons.leftIcon
                                         }
-                                        icon={
+                                        iconSource={
                                             data.highlightsSectionData
                                                 .actionButtons.leftIcon
                                         }
                                         className="swiper-button-prev"
                                     />
 
-                                    <NextPreviousButton
+                                    <NavigationIcon
                                         key={
                                             data.highlightsSectionData
                                                 .actionButtons.rightIcon
                                         }
-                                        icon={
+                                        iconSource={
                                             data.highlightsSectionData
                                                 .actionButtons.rightIcon
                                         }

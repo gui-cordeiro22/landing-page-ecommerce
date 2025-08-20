@@ -16,7 +16,7 @@ import {
 export const Highlights: FunctionComponent<HighlightsProps> = ({
     title,
     productCompositions,
-    buttons,
+    buttonsComposition,
 }) => {
     return (
         <Container>
@@ -27,7 +27,7 @@ export const Highlights: FunctionComponent<HighlightsProps> = ({
                     {productCompositions}
                 </ProductsCompositionWrapper>
 
-                <ButtonWrapper>{buttons}</ButtonWrapper>
+                <ButtonWrapper>{buttonsComposition}</ButtonWrapper>
             </ContentWrapper>
         </Container>
     );
