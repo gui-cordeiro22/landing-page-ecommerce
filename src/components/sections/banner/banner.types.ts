@@ -4,7 +4,6 @@ import { ReactNode } from 'react';
 export type BannerData = {
     logo: string;
     backgoundImage: string;
-    url: string;
     title: string;
 };
 

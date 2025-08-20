@@ -25,6 +25,7 @@ import { projectSlogan } from '../../utils/constants';
 
 // Stores
 import { useHomePageStores } from './home.stores';
+import { ButtonElement } from '../../components/elements/button';
 
 export const HomePage: FunctionComponent = () => {
     const { state, actions } = useHomePageStores();
@@ -55,7 +56,6 @@ export const HomePage: FunctionComponent = () => {
                             logo={banner.logoSource}
                             backgoundImage={banner.backgroundImageSource}
                             title={banner.title}
-                            url={banner.ctaButton.navigationSource}
                             socialNetworkCompositions={banner.socialNetworks.map(
                                 socialNetwork => (
                                     <SocialNetwork
@@ -66,7 +66,11 @@ export const HomePage: FunctionComponent = () => {
                                 ),
                             )}
                             productsAndServicesButtonElement={
-                                <div>{banner.ctaButton.title}</div>
+                                <ButtonElement
+                                    title={banner.ctaButton.title}
+                                    url={banner.ctaButton.navigationSource}
+                                    variant="cta"
+                                />
                             }
                         />
                     ))}

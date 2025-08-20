@@ -2,7 +2,7 @@
 import styled from 'styled-components';
 
 type BackgroundImageProps = {
-    src: string;
+    src?: string;
 };
 
 export const Container = styled.div<BackgroundImageProps>`

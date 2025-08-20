@@ -145,7 +145,7 @@ export const Button = styled.a`
     width: 100%;
 
     @media (min-width: 768px) {
-        padding: 16px 30px;
+        //padding: 16px 30px;
         width: 400px;
     }
 `;

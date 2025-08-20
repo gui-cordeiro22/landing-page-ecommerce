@@ -21,6 +21,9 @@ import { WhatsappButton } from '../../components/compositions/whatsapp-button';
 import { CopyrightInfo } from '../../components/compositions/copyright-info';
 import { Loader } from '../../components/elements/loader';
 
+// Types
+import { ButtonVariant } from '../../components/elements/button/button.types';
+
 // Utils
 import { projectSlogan } from '../../utils/constants';
 
@@ -112,6 +115,7 @@ export const CategoryPage: FunctionComponent = () => {
                                                 product.productName,
                                                 product.productCode,
                                             )}
+                                            variant="dark"
                                         />
 
                                         <ButtonElement
@@ -120,10 +124,7 @@ export const CategoryPage: FunctionComponent = () => {
                                                     .seeMore.label
                                             }
                                             url={`/${product.categorySlug}/${product.slug}`}
-                                            variant={
-                                                data.cardsButtonSectionData
-                                                    .seeMore.variant
-                                            }
+                                            variant="light"
                                         />
                                     </Fragment>
                                 }

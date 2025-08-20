@@ -24,7 +24,6 @@ export const Banner: FunctionComponent<BannerProps> = ({
     title,
     socialNetworkCompositions,
     productsAndServicesButtonElement,
-    url,
 }) => {
     return (
         <Container backgroundImage={backgoundImage}>
@@ -44,9 +43,7 @@ export const Banner: FunctionComponent<BannerProps> = ({
                         <Title>{title}</Title>
                     </TitleSectionWrapper>
 
-                    <Button href={url}>
-                        {productsAndServicesButtonElement}
-                    </Button>
+                    {productsAndServicesButtonElement}
                 </SectionContentWrapper>
             </ContentWrapper>
         </Container>
