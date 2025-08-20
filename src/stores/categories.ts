@@ -13,91 +13,101 @@ import furadeiras from './assets/furadeiras.jpg';
 export const categories = [
     {
         image: marteletes,
-        title: 'Marteletes',
-        content: 'O equipamento ideal para perfuração e demolição',
+        title: 'Roupas',
+        content: 'Moda e vestuário com estilo e qualidade',
         icon: icons.productsAndServicesCardButton,
-        slug: 'marteletes',
+        slug: 'roupas',
         description:
-            'Os marteletes são ferramentas essenciais em obras, tanto para construções novas quanto para reformas. Eles são utilizados para perfurar, quebrar e remover materiais como concreto, alvenaria e até mesmo rochas. Sua força e versatilidade permitem realizar tarefas que seriam muito difíceis ou demoradas com outras ferramentas, agilizando o trabalho e aumentando a produtividade.',
+            'Explore nossa coleção de roupas com peças modernas e confortáveis para todos os estilos. Desde jaquetas oversized até camisetas básicas, oferecemos opções versáteis que combinam qualidade, durabilidade e design contemporâneo para o seu guarda-roupa.',
     },
 
     {
         image: perfuracao_concreto,
-        title: 'Perfuração em concreto',
-        content: 'Serviço especializado de perfuração precisa e eficiente',
+        title: 'Carros',
+        content: 'Veículos com tradição e confiabilidade',
         icon: icons.productsAndServicesCardButton,
-        slug: 'perfuracao-em-concreto',
+        slug: 'carros',
         description:
-            'A perfuração em concreto com perfuratriz é uma atividade essencial em diversas etapas da construção civil. Essa técnica permite a realização de furos precisos e eficientes em estruturas de concreto, possibilitando a instalação de tubulações, dutos, fixação de elementos estruturais e muito mais. A perfuratriz, por sua potência e versatilidade, agiliza significativamente o processo construtivo, reduzindo custos e prazos.',
+            'Encontre o carro ideal para suas necessidades, nossa seleção inclui veículos clássicos e confiáveis, desde modelos econômicos até opções mais robustas. Todos os carros passam por rigorosa avaliação para garantir qualidade e segurança.',
     },
 
     {
         image: serras,
-        title: 'Serras',
-        content: 'Indicadas para realização de cortes em materiais diversos',
+        title: 'Infoprodutos',
+        content: 'Conhecimento digital para seu desenvolvimento',
         icon: icons.productsAndServicesCardButton,
-        slug: 'serras',
+        slug: 'infoprodutos',
         description:
-            'As serras são ferramentas indispensáveis em obras, tanto para construções novas quanto para reformas. Elas são utilizadas para cortar diversos materiais, como madeira, metal, plástico e até mesmo concreto, permitindo a adaptação de peças e a criação de estruturas sob medida. A variedade de modelos e lâminas disponíveis garante a precisão e eficiência dos cortes, agilizando o trabalho e otimizando os recursos.',
+            'Acelere seu aprendizado com nossos cursos online especializados. Oferecemos conteúdo de alta qualidade em diversas áreas, com material didático completo, certificado de conclusão e suporte especializado para seu desenvolvimento profissional.',
     },
 
     {
         image: esmerilhadeiras,
-        title: 'Lixadeiras e esmerilhadeiras',
-        content: 'Essenciais para cortar, desbastar e polir materiais',
+        title: 'Eletrônicos',
+        content: 'Tecnologia de ponta para o seu dia a dia',
         icon: icons.productsAndServicesCardButton,
-        slug: 'lixadeiras-e-esmerilhadeiras',
+        slug: 'eletronicos',
         description:
-            'As esmerilhadeiras são ferramentas essenciais em diversas áreas, especialmente na construção civil. Elas são utilizadas para uma variedade de tarefas, como corte de metais, desbaste de soldas, remoção de rebarbas, lixamento e polimento. A versatilidade da esmerilhadeira se deve aos diferentes tipos de discos que podem ser utilizados, adaptando-a a diversas necessidades e materiais.',
+            'Descubra os mais modernos dispositivos eletrônicos. Desde smartphones e notebooks até fones de ouvido e acessórios tecnológicos. Produtos das melhores marcas com garantia e qualidade comprovada para facilitar sua vida digital.',
     },
 
     {
         image: inicio,
-        title: 'Início de obra',
-        content: 'Necessários no início das atividades no canteiro de obras',
+        title: 'Instrumentos',
+        content: 'Instrumentos musicais para expressar sua arte',
         icon: icons.productsAndServicesCardButton,
-        slug: 'inicio-de-obra',
+        slug: 'instrumentos',
         description:
-            'Nessa categoria você encontrará uma seleção essencial de produtos para o início das atividades no canteiro de obras, tudo para garantir eficiência e organização desde o começo do projeto.',
+            'Libere sua criatividade musical com nossa seleção de instrumentos de qualidade. Desde guitarras até teclados, oferecemos opções para iniciantes e profissionais, garantindo o melhor som e durabilidade para sua jornada musical.',
     },
 
     {
         image: limpeza,
-        title: 'Máquinas de limpeza',
-        content: 'Fundamentais durante a execução e finalização da obra',
+        title: 'Eletrodomésticos',
+        content: 'Praticidade e eficiência para sua casa',
         icon: icons.productsAndServicesCardButton,
-        slug: 'maquinas-limpeza',
+        slug: 'eletrodomesticos',
         description:
-            'A limpeza durante uma obra é fundamental para garantir um ambiente de trabalho seguro, prevenir acidentes e proteger os materiais utilizados. A organização do espaço facilita a execução das tarefas e permite a identificação de possíveis problemas com mais rapidez. Além disso, a limpeza demonstra profissionalismo e contribui para a satisfação do cliente. Ao final da obra, uma limpeza completa garante a entrega de um imóvel em perfeitas condições, pronto para ser habitado. A limpeza regular durante a obra também contribui para a sustentabilidade, facilitando a separação e o descarte correto dos resíduos.',
+            'Modernize sua casa com eletrodomésticos inteligentes e eficientes. Nossa linha inclui geladeiras, micro-ondas, máquinas de lavar e outros aparelhos que combinam tecnologia avançada com economia de energia para o seu lar.',
     },
 
     {
         image: andaimes,
-        title: 'Andaimes',
-        content: 'Fundamentais para ter acesso seguro a áreas elevadas',
+        title: 'Calçados',
+        content: 'Conforto e estilo para seus pés',
         icon: icons.productsAndServicesCardButton,
-        slug: 'andaimes',
+        slug: 'calcados',
         description:
-            'Os andaimes são estruturas temporárias de grande importância na construção civil, proporcionando um ambiente de trabalho seguro e eficiente para os profissionais. Sua principal função é permitir o acesso a áreas elevadas, facilitando a execução de diversas tarefas, como construção, reformas e manutenções.',
+            'Caminhe com confiança usando nossos calçados de qualidade superior. Desde tênis esportivos até sapatos sociais, oferecemos opções confortáveis e duráveis que combinam perfeitamente com seu estilo pessoal.',
     },
 
     {
         image: vibradores_concreto,
-        title: 'Vibradores de concreto',
-        content: 'Garantem a uniformidade e a resistência do concreto',
+        title: 'Acessórios',
+        content: 'Detalhes que fazem toda a diferença',
         icon: icons.productsAndServicesCardButton,
-        slug: 'vibradores-de-concreto',
+        slug: 'acessorios',
         description:
-            'Os vibradores de concreto são ferramentas essenciais na construção civil, utilizadas para compactar o concreto e eliminar bolhas de ar, garantindo a qualidade e a resistência das estruturas. Ao vibrar o concreto fresco, os vibradores promovem uma melhor distribuição dos agregados e uma maior homogeneidade da massa, evitando fissuras e falhas estruturais.',
+            'Complete seu visual com nossos acessórios exclusivos. Relógios, bolsas, óculos e muito mais. Peças cuidadosamente selecionadas que agregam sofisticação e personalidade ao seu estilo único.',
     },
 
     {
         image: furadeiras,
-        title: 'Furadeiras',
-        content: 'Desempenho robusto e durabilidade incomparável',
+        title: 'Esporte',
+        content: 'Equipamentos para uma vida ativa e saudável',
         icon: icons.productsAndServicesCardButton,
-        slug: 'furadeiras',
+        slug: 'esporte',
         description:
-            'A categoria Furadeiras oferece ferramentas robustas e precisas para perfurações em diversos materiais. Inclui modelos de impacto da Makita e Bosch, ideais para trabalhos em concreto, madeira e metal, garantindo potência, durabilidade e eficiência para aplicações profissionais e domésticas.',
+            'Alcance seus objetivos fitness com nossos equipamentos esportivos de alta qualidade. Desde bicicletas até acessórios para treino, oferecemos tudo que você precisa para manter um estilo de vida ativo e saudável.',
+    },
+
+    {
+        image: marteletes,
+        title: 'Informática',
+        content: 'Soluções tecnológicas para produtividade',
+        icon: icons.productsAndServicesCardButton,
+        slug: 'informatica',
+        description:
+            'Potencialize sua produtividade com nossos produtos de informática. Monitores, teclados, mouses e periféricos de alta performance que transformam sua experiência de trabalho e entretenimento digital.',
     },
 ];

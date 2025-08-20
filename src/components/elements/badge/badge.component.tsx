@@ -1,16 +1,20 @@
 // Dependencies
 import { FunctionComponent } from 'react';
 
+// Styles
+import { Container, BadgeContent, BadgeWrapper } from './badge.styles';
+
 // Types
 import { BadgeProps } from './badge.types';
-
-// Styles
-import { Container, BadgeContent } from './badge.styles';
 
 export const Badge: FunctionComponent<BadgeProps> = ({ content }) => {
     return (
         <Container>
-            {!!content && <BadgeContent>{content}</BadgeContent>}
+            {!!content && (
+                <BadgeWrapper>
+                    <BadgeContent>{content}</BadgeContent>
+                </BadgeWrapper>
+            )}
         </Container>
     );
 };
