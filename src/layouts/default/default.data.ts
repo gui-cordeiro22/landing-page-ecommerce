@@ -4,7 +4,7 @@ import { icons } from '../../assets';
 export const data = {
     footerSectionData: {
         headline:
-            '<strong>Casa do Martelete</strong> é especializada em locação de máquinas e equipamentos para construção civil.',
+            'A <strong>Casa do Martelete</strong> é especializada em locação de máquinas e equipamentos para construção civil.',
         networks: {
             title: 'Nossas redes',
             socialNetworks: [

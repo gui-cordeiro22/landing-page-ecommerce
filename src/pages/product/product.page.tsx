@@ -1,5 +1,5 @@
 // Dependencies
-import { Fragment, FunctionComponent, useEffect } from 'react';
+import { FunctionComponent, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 // Components
