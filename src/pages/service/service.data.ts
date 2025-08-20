@@ -174,7 +174,7 @@ export const data: ServicePageProps = {
     },
 
     copyrightSectionData: {
-        message: '2024 © Todos os direitos reservados.',
+        message: '2025 © Todos os direitos reservados.',
         companyName: 'Casa do Martelete',
     },
 };
