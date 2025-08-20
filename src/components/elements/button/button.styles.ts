@@ -7,13 +7,14 @@ import { ButtonVariant } from './button.types';
 export const Container = styled.div`
     display: flex;
     flex-direction: row;
+    width: 100%;
 `;
 
 type ButtonStyleProps = {
     variantColor?: ButtonVariant;
 };
 
-export const Button = styled.a<ButtonStyleProps>`
+export const ButtonElement = styled.a<ButtonStyleProps>`
     display: flex;
     flex-direction: column;
     align-items: center;

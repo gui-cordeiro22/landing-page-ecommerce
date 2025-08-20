@@ -1,8 +1,8 @@
 export type ButtonVariant = 'light' | 'dark' | 'cta';
 
 export type ButtonElementData = {
-    title: string;
-    url: string;
+    label: string;
+    navigationSource: string;
     variant?: ButtonVariant;
 };
 

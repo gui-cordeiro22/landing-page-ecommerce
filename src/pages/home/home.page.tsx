@@ -5,6 +5,7 @@ import { Fragment, FunctionComponent, useEffect } from 'react';
 import { Home } from '../../components/pages/home';
 import { BannerSlider } from '../../components/compositions/banner-slider';
 import { Banner } from '../../components/sections/banner';
+import { Button } from '../../components/elements/button';
 import { ProductsAndServices } from '../../components/sections/products-and-services';
 import { Highlights } from '../../components/sections/highlights';
 import { SocialNetwork } from '../../components/compositions/social-network';
@@ -25,7 +26,6 @@ import { projectSlogan } from '../../utils/constants';
 
 // Stores
 import { useHomePageStores } from './home.stores';
-import { ButtonElement } from '../../components/elements/button';
 
 export const HomePage: FunctionComponent = () => {
     const { state, actions } = useHomePageStores();
@@ -66,9 +66,11 @@ export const HomePage: FunctionComponent = () => {
                                 ),
                             )}
                             productsAndServicesButtonElement={
-                                <ButtonElement
-                                    title={banner.ctaButton.title}
-                                    url={banner.ctaButton.navigationSource}
+                                <Button
+                                    label={banner.ctaButton.title}
+                                    navigationSource={
+                                        banner.ctaButton.navigationSource
+                                    }
                                     variant="cta"
                                 />
                             }

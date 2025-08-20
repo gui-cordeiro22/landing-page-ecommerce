@@ -5,18 +5,18 @@ import { FunctionComponent } from 'react';
 import { ButtonElementProps } from './button.types';
 
 // Styles
-import { Button, Container } from './button.styles';
+import { ButtonElement, Container } from './button.styles';
 
-export const ButtonElement: FunctionComponent<ButtonElementProps> = ({
-    title,
-    url,
+export const Button: FunctionComponent<ButtonElementProps> = ({
+    label: title,
+    navigationSource: url,
     variant,
 }) => {
     return (
         <Container>
-            <Button href={url} rel="noreferrer" variantColor={variant}>
+            <ButtonElement href={url} rel="noreferrer" variantColor={variant}>
                 {title}
-            </Button>
+            </ButtonElement>
         </Container>
     );
 };

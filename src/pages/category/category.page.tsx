@@ -12,7 +12,7 @@ import { NextPreviousButton } from '../../components/compositions/next-previous-
 import { Breadcrumb } from '../../components/compositions/breadcrumb';
 import { CategoryProductsCard } from '../../components/compositions/category-products-card';
 import { Badge } from '../../components/elements/badge';
-import { ButtonElement } from '../../components/elements/button';
+import { Button } from '../../components/elements/button';
 import { OtherCategoriesCards } from '../../components/compositions/other-categories-card';
 import { SliderCards } from '../../components/compositions/slider-cards';
 import { Footer } from '../../components/sections/footer';
@@ -106,24 +106,24 @@ export const CategoryPage: FunctionComponent = () => {
                                 }
                                 actionButton={
                                     <Fragment>
-                                        <ButtonElement
-                                            title={
+                                        <Button
+                                            label={
                                                 data.cardsButtonSectionData.book
                                                     .label
                                             }
-                                            url={formatWhatsappUrl(
+                                            navigationSource={formatWhatsappUrl(
                                                 product.productName,
                                                 product.productCode,
                                             )}
                                             variant="dark"
                                         />
 
-                                        <ButtonElement
-                                            title={
+                                        <Button
+                                            label={
                                                 data.cardsButtonSectionData
                                                     .seeMore.label
                                             }
-                                            url={`/${product.categorySlug}/${product.slug}`}
+                                            navigationSource={`/${product.categorySlug}/${product.slug}`}
                                             variant="light"
                                         />
                                     </Fragment>

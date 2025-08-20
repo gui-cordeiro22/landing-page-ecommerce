@@ -1,3 +1,3 @@
-import { ButtonElement } from './button.component';
+import { Button } from './button.component';
 
-export { ButtonElement };
+export { Button };

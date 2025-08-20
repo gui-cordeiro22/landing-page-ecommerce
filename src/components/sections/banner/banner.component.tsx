@@ -13,7 +13,6 @@ import {
     SocialNetworksWrapper,
     TitleSectionWrapper,
     Title,
-    Button,
     SectionContentWrapper,
     BrandLogo,
 } from './banner.styles';

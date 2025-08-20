@@ -127,25 +127,3 @@ export const Title = styled.h1`
         font-weight: 700;
     }
 `;
-
-export const Button = styled.a`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-
-    border-radius: 4px;
-    padding: 16px 14px;
-    background: #ffbb00;
-    color: #332500;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    width: 100%;
-
-    @media (min-width: 768px) {
-        //padding: 16px 30px;
-        width: 400px;
-    }
-`;

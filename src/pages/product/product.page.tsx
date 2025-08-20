@@ -10,7 +10,7 @@ import { Breadcrumb } from '../../components/compositions/breadcrumb';
 import { ProductShowcase } from '../../components/sections/product-product-showcase';
 import { ImagesCarousel } from '../../components/compositions/product-images-carousel';
 import { Badge } from '../../components/elements/badge';
-import { ButtonElement } from '../../components/elements/button';
+import { Button } from '../../components/elements/button';
 import { MobileButton } from '../../components/elements/mobile-button';
 import { DescriptionProduct } from '../../components/compositions/description-product';
 import { InfoList } from '../../components/compositions/info-list';
@@ -114,12 +114,13 @@ export const ProductPage: FunctionComponent = () => {
                     mobileDetails={productDetails.mobileDetails}
                     productCategory={productDetails.categorySlug}
                     actionButton={
-                        <ButtonElement
-                            title={data.showcaseButtonSection.label}
-                            url={formatWhatsappUrl(
+                        <Button
+                            label={data.showcaseButtonSection.label}
+                            navigationSource={formatWhatsappUrl(
                                 productDetails.productName,
                                 productDetails.productCode,
                             )}
+                            variant="dark"
                         />
                     }
                     mobileActionButton={
