@@ -3,6 +3,6 @@ import styled from 'styled-components';
 
 export const Icon = styled.img`
     cursor: pointer;
-    height: 32px;
-    width: 32px;
+    height: 40px;
+    width: 40px;
 `;

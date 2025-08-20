@@ -2,6 +2,7 @@
 import { Fragment, FunctionComponent, useEffect } from 'react';
 
 // Components
+import { DefaultLayout } from '../../layouts/default';
 import { Home } from '../../components/pages/home';
 import { BannerSlider } from '../../components/compositions/banner-slider';
 import { Banner } from '../../components/sections/banner';
@@ -15,10 +16,6 @@ import { ProductAndServicesCard } from '../../components/compositions/products-a
 import { HighlightCard } from '../../components/compositions/highlight-card';
 import { SliderCards } from '../../components/compositions/slider-cards';
 import { NextPreviousButton } from '../../components/compositions/next-previous-button';
-import { Footer } from '../../components/sections/footer';
-import { CopyrightInfo } from '../../components/compositions/copyright-info';
-import { ContactInfo } from '../../components/compositions/contact-info';
-import { WhatsappButton } from '../../components/compositions/whatsapp-button';
 import { Loader } from '../../components/elements/loader';
 
 // Utils
@@ -26,7 +23,6 @@ import { projectSlogan } from '../../utils/constants';
 
 // Stores
 import { useHomePageStores } from './home.stores';
-import { DefaultLayout } from '../../layouts/default';
 
 export const HomePage: FunctionComponent = () => {
     const { state, actions } = useHomePageStores();

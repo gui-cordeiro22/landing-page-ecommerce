@@ -11,14 +11,12 @@ export const Category: FunctionComponent<CategoryProps> = ({
     header,
     productsSection,
     otherCategoriesSection,
-    footer,
 }) => {
     return (
         <Container>
             {header}
             {productsSection}
             {otherCategoriesSection}
-            {footer}
         </Container>
     );
 };
