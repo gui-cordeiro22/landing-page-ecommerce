@@ -6,7 +6,6 @@ export type HomeElements = {
     highlightsSection: ReactNode;
     geometricDividerSection: ReactNode;
     ourHistorySection: ReactNode;
-    footerSection: ReactNode;
 };
 
 export type HomeProps = HomeElements;

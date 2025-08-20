@@ -10,7 +10,6 @@ export const Home: FunctionComponent<HomeProps> = ({
     highlightsSection,
     geometricDividerSection,
     ourHistorySection,
-    footerSection,
 }) => {
     return (
         <Fragment>
@@ -19,7 +18,6 @@ export const Home: FunctionComponent<HomeProps> = ({
             {highlightsSection}
             {geometricDividerSection}
             {ourHistorySection}
-            {footerSection}
         </Fragment>
     );
 };
