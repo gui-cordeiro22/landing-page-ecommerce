@@ -6,7 +6,6 @@ export type ProductElements = {
     showcaseSection: ReactNode;
     description: ReactNode;
     relatedCards: ReactNode;
-    footer: ReactNode;
 };
 
 export type ProductProps = ProductElements;

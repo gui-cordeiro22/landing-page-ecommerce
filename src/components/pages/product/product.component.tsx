@@ -5,7 +5,6 @@ import { ProductProps } from './product.types';
 export const Product: FunctionComponent<ProductProps> = ({
     header,
     showcaseSection,
-    footer,
     description,
     relatedCards,
 }) => {
@@ -15,7 +14,6 @@ export const Product: FunctionComponent<ProductProps> = ({
             {showcaseSection}
             {description}
             {relatedCards}
-            {footer}
         </Fragment>
     );
 };
